@@ -230,7 +230,7 @@ footer { margin-top: 3rem; display: flex; gap: 1.5rem; font-size: 14px; }
       <span class="num">${esc(a.n)}</span>
       <span>${esc(a.title)}<span class="tag">${esc(a.format)}</span></span>
       <span class="right">${right}</span>
-      <span class="meta">${esc(a.versions || "")}${a.length ? " · " + esc(a.length) : ""}${(a.count || 1) > 1 ? " · COUNTS AS " + a.count + " ADS" + (a.countWhy ? " (" + esc(a.countWhy) + ")" : "") : ""}${a.received ? " · RECEIVED " + dShort(a.received) : ""}${a.note ? " · " + esc(a.note) : ""}</span>
+      <span class="meta">${esc(a.versions || "")}${a.length ? " · " + esc(a.length) : ""}${a.price ? " · ONE-OFF $" + Number(a.price).toLocaleString("en-US") + ", OUTSIDE THE RETAINER" : ""}${!a.price && (a.count || 1) > 1 ? " · COUNTS AS " + a.count + " ADS" + (a.countWhy ? " (" + esc(a.countWhy) + ")" : "") : ""}${a.received ? " · RECEIVED " + dShort(a.received) : ""}${a.note ? " · " + esc(a.note) : ""}</span>
       ${steps}
     </div>`;
   };
@@ -240,7 +240,7 @@ footer { margin-top: 3rem; display: flex; gap: 1.5rem; font-size: 14px; }
     const t = today();
     const cyc = D.cycles.find(c => asDate(c.start) <= t && t <= asDate(c.end)) || D.cycles[D.cycles.length - 1];
     const inCyc = D.ads.filter(a => a.cycle === cyc.id);
-    const w = (a) => a.count || 1;   // a long-form job can count as several retainer ads ("count": 2)
+    const w = (a) => a.price ? 0 : (a.count || 1);   // a long-form job can count as several retainer ads ("count": 2); "price" = one-off job outside the retainer (13 Dec)
     const sum = (l) => l.reduce((n, a) => n + w(a), 0);
     const used = sum(inCyc);
     const done = sum(inCyc.filter(a => a.status === "delivered"));
