@@ -247,7 +247,8 @@ footer { margin-top: 3rem; display: flex; gap: 1.5rem; font-size: 14px; }
     const wip = used - done;
     const allowance = D.plan.included + (cyc.carryIn || 0);
     const left = Math.max(0, allowance - used);
-    const over = Math.max(0, done - allowance);
+    const given = sum(inCyc.filter(a => ["review", "changes", "delivered"].includes(a.status)));   // an ad's price counts from the day it is given for review (user, 14 Dec)
+    const over = Math.max(0, given - allowance);
     const oneOffs = inCyc.filter(a => a.price && a.status === "delivered");   // one-off jobs (13 Dec): billed on the next invoice too
     const oneOffSum = oneOffs.reduce((n, a) => n + Number(a.price), 0);
     const daysLeft = Math.max(0, Math.round((asDate(cyc.end) - t) / 864e5) + 1);
