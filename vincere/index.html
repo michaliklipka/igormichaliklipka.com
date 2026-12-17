@@ -251,6 +251,9 @@ footer { margin-top: 3rem; display: flex; gap: 1.5rem; font-size: 14px; }
     const over = Math.max(0, given - allowance);
     const oneOffs = inCyc.filter(a => a.price && a.status === "delivered");   // one-off jobs (13 Dec): billed on the next invoice too
     const oneOffSum = oneOffs.reduce((n, a) => n + Number(a.price), 0);
+    const extras = cyc.extras || [];   // other billed extras of the cycle, e.g. extra hook versions (17 Dec)
+    const billedOn = cyc.invoiced ? `INVOICED ${dShort(cyc.invoiced)}` : "ON THE NEXT INVOICE";   // "invoiced": date = this cycle's extras are already on a sent invoice
+    const openSum = cyc.invoiced ? 0 : over * D.plan.overPerAd + oneOffSum + extras.reduce((n, x) => n + x.amount, 0);
     const daysLeft = Math.max(0, Math.round((asDate(cyc.end) - t) / 864e5) + 1);
     const total = Math.max(allowance, used);
     const order = inCyc.slice().sort((a, b) => (a.status === "delivered" ? 0 : 1) - (b.status === "delivered" ? 0 : 1))
@@ -265,7 +268,7 @@ footer { margin-top: 3rem; display: flex; gap: 1.5rem; font-size: 14px; }
     const active = ads.filter(a => a.status !== "delivered");
     const delivered = ads.filter(a => a.status === "delivered");
     const groups = [];
-    D.cycles.slice().reverse().forEach(c => {
+    D.cycles.filter(c => asDate(c.start) <= t).reverse().forEach(c => {
       const list = delivered.filter(a => a.cycle === c.id);
       groups.push({ title: `CYCLE ${esc(c.id.replace(/^C/, ""))} · ${dShort(c.start)} – ${dShort(c.end)}`, list, open: c.id === cyc.id });
     });
@@ -301,8 +304,9 @@ footer { margin-top: 3rem; display: flex; gap: 1.5rem; font-size: 14px; }
           <div><b>${left}</b><span>STILL AVAILABLE</span></div>
           <div><b>${cyc.carryIn || 0}</b><span>CARRIED OVER</span></div>
         </div>
-        ${over ? `<p style="margin-top:.75rem">${over} AD${over > 1 ? "S" : ""} OVER THE MINIMUM THIS CYCLE · ${money(over * D.plan.overPerAd)} ON THE NEXT INVOICE</p>` : ""}
-        ${oneOffs.map(a => `<p>${esc(a.title)} (ONE-OFF) · ${money(Number(a.price))} ON THE NEXT INVOICE</p>`).join("")}
+        ${over ? `<p style="margin-top:.75rem">${over} AD${over > 1 ? "S" : ""} OVER THE MINIMUM THIS CYCLE · ${money(over * D.plan.overPerAd)} · ${billedOn}</p>` : ""}
+        ${extras.map(x => `<p>${esc(x.label).toUpperCase()} · ${money(x.amount)} · ${billedOn}</p>`).join("")}
+        ${oneOffs.map(a => `<p>${esc(a.title)} (ONE-OFF) · ${money(Number(a.price))} · ${billedOn}</p>`).join("")}
       </section>
 
       <section>
@@ -319,7 +323,7 @@ footer { margin-top: 3rem; display: flex; gap: 1.5rem; font-size: 14px; }
       <section>
         <h2>BILLING:</h2>
         <p>${esc(D.plan.name)}: ${money(D.plan.price)} / MONTH · ${D.plan.included} ADS</p>
-        ${B.nextInvoice ? `<p>NEXT INVOICE: <span class="hl">${d(B.nextInvoice.date)}</span> · ${money(B.nextInvoice.amount)}${over ? " + " + money(over * D.plan.overPerAd) : ""}${oneOffSum ? " + " + money(oneOffSum) : ""}${over || oneOffSum ? " = " + money(B.nextInvoice.amount + over * D.plan.overPerAd + oneOffSum) : ""}</p>` : ""}
+        ${B.nextInvoice ? `<p>NEXT INVOICE: <span class="hl">${d(B.nextInvoice.date)}</span> · ${money(B.nextInvoice.amount)}${openSum ? " + " + money(openSum) + " = " + money(B.nextInvoice.amount + openSum) : ""}</p>` : ""}
         <div class="rows" style="margin-top:1rem">${invRows || `<div class="empty">NO INVOICES YET.</div>`}</div>
         ${B.portal ? `<a class="cta" href="${esc(B.portal)}" target="_blank" rel="noopener">MANAGE CARD &amp; INVOICES ↗</a>` : ""}
       </section>
