@@ -1,283 +1,150 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
-    <script>
-        // theme: the visitor's own choice if they made one, otherwise their system setting
-        (function () {
-            var saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
-            var sys = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-            document.documentElement.setAttribute('data-theme', saved === 'dark' || saved === 'light' ? saved : sys);
-        })();
-    </script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hi, I'm Igor</title>
-    <meta name="description" content="Igor Michalik-Lipka. Video editor for Synthesia and Prosperity Partners. VFX artist for Decoded Genius. Warsaw.">
-
-    <meta property="og:title" content="IGOR MICHALIK-LIPKA">
-    <meta property="og:description" content="Video editor for Synthesia and Prosperity Partners. VFX artist for Decoded Genius. Warsaw.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://igormichaliklipka.com/">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="IGOR MICHALIK-LIPKA">
-    <meta name="twitter:description" content="Video editor for Synthesia and Prosperity Partners. VFX artist for Decoded Genius. Warsaw.">
-
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-
-
-    <style>
-        :root {
-            --bg: #ffffff;
-            --fg: #000000;
-            --mute: #6b6b6b;
-            --line: #e6e6e6;
-            --link: #0000EE;
-            --font: "JetBrains Mono", ui-monospace, monospace;
-            --size: 17px;
-        }
-        [data-theme="dark"] {
-            --bg: #000000;
-            --fg: #ffffff;
-            --mute: #8a8a8a;
-            --line: #222222;
-            --link: #58a6ff;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-
-        html { background: var(--bg); -webkit-text-size-adjust: 100%; }
-        body {
-            background: var(--bg);
-            color: var(--fg);
-            font-family: var(--font);
-            font-size: var(--size);
-            line-height: 1.45;
-            letter-spacing: -0.02em;
-            text-transform: uppercase;
-            -webkit-font-smoothing: antialiased;
-            padding: 64px 24px 48px;
-            transition: background-color .2s ease, color .2s ease;
-        }
-
-        main { max-width: 780px; margin: 0 auto; }
-
-        a {
-            color: var(--link);
-            text-decoration: underline;
-            text-underline-offset: 3px;
-            text-decoration-thickness: 1px;
-        }
-        a:hover { opacity: .7; }
-        .rows a { white-space: nowrap; }
-
-        section + section { margin-top: 40px; }
-
-        h1 { font-size: var(--size); font-weight: 700; }
-        .clock { color: var(--mute); font-variant-numeric: tabular-nums; }
-
-        .intro p + p { margin-top: 6px; }
-        .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 24px; }
-        .top + p { margin-top: 6px; }
-        .status { display: inline-flex; align-items: center; gap: 10px; }
-        .status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #1fbf4a; animation: pulse 2s ease-in-out infinite; }
-        @keyframes pulse { 50% { opacity: .35; } }
-        @media (prefers-reduced-motion: reduce) { .status::before { animation: none; } }
-
-        h2 {
-            font-size: var(--size);
-            font-weight: 500;
-            text-decoration: underline;
-            text-underline-offset: 4px;
-            margin-bottom: 16px;
-        }
-
-        /* contact: booking, WhatsApp and social links */
-        .contact { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 20px; }
-        .btn { display: inline-block; padding: 10px 18px; background: var(--fg); color: var(--bg); text-decoration: none; font-weight: 700; border: 1px solid var(--fg); transition: background-color .15s, color .15s; }
-        .btn:hover, .btn.secondary { opacity: 1; background: var(--bg); color: var(--fg); }
-        .btn.secondary:hover { background: var(--fg); color: var(--bg); }
-        .btn:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
-        .ico { display: inline-flex; color: var(--fg); }
-        .ico svg { width: 22px; height: 22px; }
-
-        /* timeline: dates in their own column so everything lines up */
-        .rows { list-style: none; }
-        .rows li {
-            display: grid;
-            grid-template-columns: 192px 1fr;
-            column-gap: 16px;
-            padding: 9px 0;
-            border-top: 1px solid var(--line);
-        }
-        .rows li:last-child { border-bottom: 1px solid var(--line); }
-        .date { color: var(--mute); font-variant-numeric: tabular-nums; white-space: nowrap; }
-        .rows li { transition: background-color .15s; }
-        .rows li:hover .date { color: var(--fg); }
-        .now { color: var(--fg); }
-        .role { font-weight: 700; }
-        /* rubber-stamp result badge, right side of a timeline row */
-        .rows li.has-win { position: relative; }
-        .win {
-            position: absolute; right: 6px; top: 50%;
-            transform: translateY(-50%) rotate(-6deg);
-            padding: 3px 10px; border: 2px solid #12843a; outline: 1.5px solid #12843a; outline-offset: 2px;
-            border-radius: 5px; color: #12843a; font-size: .84em; font-weight: 800; letter-spacing: .04em;
-            white-space: nowrap; line-height: 1.25; text-align: center; pointer-events: none;
-            -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.5 1.72'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.5 1.72'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-        }
-        .win small { display: block; font-size: .7em; font-weight: 800; letter-spacing: .3em; margin-top: 1px; }
-        :root[data-theme="dark"] .win { color: #3ee06c; border-color: #3ee06c; outline-color: #3ee06c; }
-        .logo { display: inline-block; width: 1.5em; height: 1.5em; margin-right: .35em; vertical-align: -0.42em; }
-
-        
-
-        /* latest work: clickable thumbnails */
-        .work { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-        .thumb { display: block; color: var(--fg); text-decoration: none; }
-        .thumb:hover { opacity: 1; }
-        .thumb .img { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line); background: #000; }
-        .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
-        .thumb:hover img { transform: scale(1.03); }
-        .thumb .play { position: absolute; left: 12px; bottom: 12px; background: #000; color: #fff; font-size: 16px; font-weight: 700; padding: 7px 11px; line-height: 1; }
-        @media (min-width: 641px) {
-            .thumb .play { left: 6px; bottom: 6px; font-size: 12px; padding: 4px 6px; }
-        }
-        .thumb .cap { display: block; margin-top: 10px; font-size: 14px; }
-        .thumb:hover .cap { text-decoration: underline; text-underline-offset: 3px; }
-
-        footer { max-width: 780px; margin: 48px auto 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-        #theme-toggle {
-            background: none; border: 0; padding: 0; cursor: pointer;
-            font: inherit; color: inherit; text-transform: uppercase; letter-spacing: inherit;
-            text-decoration: underline; text-underline-offset: 3px;
-        }
-        .copy { color: var(--mute); }
-
-        /* phone: readable size, date sits above each role */
-        @media (max-width: 640px) {
-            :root { --size: 14px; }
-            .intro h1 { font-size: 18px; }
-            .intro .clock { font-size: 15px; }
-            body { padding: 32px 18px 32px; }
-            .contact { gap: 12px; }
-            .btn { padding: 11px 12px; }
-            section + section { margin-top: 32px; }
-            .rows li { grid-template-columns: 1fr; row-gap: 2px; padding: 10px 0; }
-            .date { font-size: 12px; }
-            .work { grid-template-columns: 1fr; }
-            .thumb .cap { font-size: 12.5px; }
-            footer { flex-direction: column; gap: 8px; margin-top: 40px; }
-        }
-        @media (max-width: 360px) {
-            .contact { gap: 8px; }
-            .btn { font-size: 13px; padding: 12px 6px; }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Igor Michalik-Lipka — Video Editing &amp; Visual Effects</title>
+  <meta name="description" content="Warsaw-based video editor and VFX artist working with Synthesia, The Neuro Experience and Decoded Genius. See selected work and book a call with Igor.">
+  <link rel="canonical" href="https://michaliklipka.com/">
+  <meta property="og:url" content="https://michaliklipka.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Igor Michalik-Lipka — Video Editing &amp; Visual Effects">
+  <meta property="og:description" content="Video editing and visual effects for Synthesia, Decoded Genius and The Neuro Experience. Book a call with Igor.">
+  <meta property="og:image" content="https://michaliklipka.com/assets/event-horizon.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="assets/portfolio.css">
 </head>
-<body>
-    <main>
-        <section class="intro">
-            <div class="top">
-                <h1>IGOR MICHALIK-LIPKA, <span id="age"></span>, WARSAW</h1>
-                <p class="status">OPEN FOR NEW PROJECTS</p>
-            </div>
-            <p class="clock" id="clock">&nbsp;</p>
-            <div class="contact">
-                <a class="btn" href="https://calendar.app.google/EAikFuzrUSNGPF1B8" target="_blank" rel="noopener">BOOK A CALL</a>
-                <a class="btn secondary" href="https://wa.me/48453300732" target="_blank" rel="noopener">MESSAGE ME</a>
-                <a class="ico" href="https://x.com/michaliklipka" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a>
-                <a class="ico" href="https://www.instagram.com/igormichaliklipka/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-            </div>
-        </section>
+<body id="top">
+  <header>
+    <div class="wrap row">
+      <a class="brand" href="#top">Igor Michalik-Lipka</a>
+      <nav aria-label="Main">
+        <a href="#clients">Clients</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+        <a class="link" href="https://calendar.app.google/EAikFuzrUSNGPF1B8" target="_blank" rel="noopener">Book a call <span class="arrow" aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="headline">
+      <div>
+        <p class="mono kicker">Open for new projects</p>
+        <h1 id="headline">Video editing &amp;<br><em>visual effects.</em></h1>
+        <p class="intro">I edit videos for Synthesia, lead post-production for The Neuro Experience and create visual effects for Decoded Genius.</p>
+        <div class="actions">
+          <a class="button" href="https://calendar.app.google/EAikFuzrUSNGPF1B8" target="_blank" rel="noopener">Book a call <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="link" href="#work">Selected work <span class="arrow" aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="numbers">
+        <h2 class="mono section-label"><span class="idx">01</span> The numbers</h2>
+        <dl>
+          <div><dt>Career video views</dt><dd>300M<sup>+</sup></dd></div>
+          <div><dt>Years in editing</dt><dd>4</dd></div>
+          <div><dt>Views across 5 videos</dt><dd>9.1M<sup>+</sup></dd></div>
+          <div><dt>Views on one episode</dt><dd>4.3M<sup>+</sup></dd></div>
+        </dl>
+      </div>
+    </section>
 
-        <section>
-            <h2>TIMELINE:</h2>
-            <ul class="rows">
-                <li><span class="date">DEC 2026 – <span class="now">NOW</span></span><span><span class="role">VIDEO EDITOR</span> · <a href="https://www.synthesia.io/" target="_blank" rel="noopener"><img class="logo" src="assets/logos/synthesia.png" alt="" width="18" height="18">SYNTHESIA</a></span></li>
-                <li><span class="date">DEC 2026 – <span class="now">NOW</span></span><span><span class="role">VIDEO EDITOR</span> · <a href="https://prosperitypartners.io/" target="_blank" rel="noopener"><img class="logo" src="assets/logos/prosperity-partners.png" alt="" width="18" height="18">PROSPERITY PARTNERS</a></span></li>
-                <li><span class="date">NOV 2026 – <span class="now">NOW</span></span><span><span class="role">POST-PRODUCTION LEAD</span> · <a href="https://www.youtube.com/@louisanicola" target="_blank" rel="noopener"><img class="logo" src="assets/logos/tne.png" alt="" width="18" height="18">THE NEURO EXPERIENCE</a></span></li>
-                <li><span class="date">JUN 2026 – <span class="now">NOW</span></span><span><span class="role">VFX/GRAPHICS</span> · <a href="https://www.youtube.com/channel/UCUypvpIwu5S9eLTjUJlnKSA" target="_blank" rel="noopener"><img class="logo" src="assets/logos/decoded.png" alt="" width="18" height="18">DECODED GENIUS PODCAST</a></span></li>
-                <li><span class="date">MAY 2026 – <span class="now">NOW</span></span><span><span class="role">VIDEO EDITOR</span> · <a href="https://www.vincereportfolios.com/" target="_blank" rel="noopener"><img class="logo" src="assets/logos/vincere.png" alt="" width="18" height="18">VINCERE PORTFOLIOS</a></span></li>
-                <li class="has-win"><span class="date">APR 2025 – APR 2026</span><span><span class="role">CMO</span> · <a href="https://buildmyagent.io/" target="_blank" rel="noopener"><img class="logo" src="assets/logos/buildmyagent.png" alt="" width="18" height="18">BUILDMYAGENT</a><span class="win">$276K → $1.2M<small>ARR</small></span></span></li>
-                <li><span class="date">APR 2025 – APR 2026</span><span><span class="role">HEAD OF CONTENT</span> · <a href="https://www.youtube.com/@albertolgaard" target="_blank" rel="noopener"><img class="logo" src="assets/logos/albert-olgaard.png" alt="" width="18" height="18">ALBERT OLGAARD</a> &amp; <a href="https://www.youtube.com/@ollirasmussen" target="_blank" rel="noopener"><img class="logo" src="assets/logos/oliver-rasmussen.png" alt="" width="18" height="18">OLIVER RASMUSSEN</a></span></li>
-                <li><span class="date">DEC 2022 – MAR 2025</span><span><span class="role">VIDEO EDITOR</span> · <a href="https://www.instagram.com/contenthqmiami" target="_blank" rel="noopener"><img class="logo" src="assets/logos/contenthq.png" alt="" width="18" height="18">SHORT FORM TEAM / CONTENT HQ</a></span></li>
-            </ul>
-        </section>
+    <section id="clients" aria-labelledby="clients-title">
+      <h2 class="mono section-label" id="clients-title"><span class="idx">02</span> Selected clients</h2>
+      <ul class="logos">
+        <li><img class="synth" src="assets/marks/synthesia.png" alt=""><span>Synthesia</span></li>
+        <li><img src="assets/marks/revive.png" alt=""><span>Revive</span></li>
+        <li><img class="wide" src="assets/marks/decoded-genius.png" alt=""><span>Decoded Genius</span></li>
+        <li><img class="wide" src="assets/marks/the-neuro-experience.png" alt=""><span>The Neuro Experience</span></li>
+        <li><img src="assets/marks/vincere-portfolios.png" alt=""><span>Vincere Portfolios</span></li>
+        <li><img src="assets/marks/prosperity-partners.png" alt=""><span>Prosperity Partners</span></li>
+      </ul>
+    </section>
 
-
-        <section>
-            <h2>SELECTED WORK:</h2>
-            <div class="work">
-                <a class="thumb" href="https://www.youtube.com/watch?v=QJu1oiOAlzw&amp;t=107s" target="_blank" rel="noopener">
-                    <span class="img"><img src="assets/dg-roman-yampolskiy.jpg" alt="Decoded Genius with Roman Yampolskiy: This AI Safety Expert Makes a Prediction No One Saw Coming" loading="lazy" width="1280" height="720"><span class="play">▶ 899K VIEWS</span></span>
-                </a>
-                <a class="thumb" href="https://www.youtube.com/watch?v=m8_dJwQgEgE&amp;t=7s" target="_blank" rel="noopener">
-                    <span class="img"><img src="assets/dg-julian-lozos.jpg" alt="Decoded Genius with earthquake expert Julian Lozos: Is the Big One About to Hit?" loading="lazy" width="1280" height="720"><span class="play">▶ 1.8M VIEWS</span></span>
-                </a>
-                <a class="thumb" href="work/robert-pape/">
-                    <span class="img"><img src="assets/dg-robert-pape.jpg" alt="Robert Pape: Is World War 3 About To Begin?" loading="lazy" width="960" height="540"><span class="play">▶ 1.9M VIEWS</span></span>
-                </a>
-                <a class="thumb" href="work/ai-scientist/">
-                    <span class="img"><img src="assets/dg-ai-conscious.jpg" alt="No, AI Isn't Conscious; It's Actually Much Worse" loading="lazy" width="960" height="540"><span class="play">▶ 3.4M VIEWS</span></span>
-                </a>
-                <a class="thumb" href="https://www.youtube.com/watch?v=xhN3f2nKhPc&amp;t=2665s" target="_blank" rel="noopener">
-                    <span class="img"><img src="assets/tne-testosterone.jpg" alt="The Neuro Experience with Louisa Nicola: Dr. Explains Why Testosterone Is King for Men Over 50" loading="lazy" width="1280" height="720"><span class="play">▶ 26K VIEWS</span></span>
-                </a>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <button id="theme-toggle" type="button">[DARK MODE]</button>
-        <span class="copy">© <span id="yr"></span> IGOR MICHALIK-LIPKA</span>
-    </footer>
-
-    <script>
-        // age from date of birth (23 Sep 2005)
-        (function () {
-            const now = new Date();
-            let age = now.getFullYear() - 2005;
-            if (now.getMonth() < 8 || (now.getMonth() === 8 && now.getDate() < 23)) age--;
-            document.getElementById('age').textContent = age;
-            document.getElementById('yr').textContent = now.getFullYear();
-        })();
-
-        // live time in Warsaw
-        (function () {
-            const clock = document.getElementById('clock');
-            const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Warsaw', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
-            const off = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Warsaw', timeZoneName: 'shortOffset' });
-            function tick() {
-                const now = new Date();
-                clock.textContent = off.formatToParts(now).find(p => p.type === 'timeZoneName').value + ' ' + fmt.format(now);
-            }
-            tick();
-            setInterval(tick, 1000);
-        })();
-
-        // theme toggle
-        (function () {
-            const root = document.documentElement;
-            const toggle = document.getElementById('theme-toggle');
-            const label = () => toggle.textContent = root.getAttribute('data-theme') === 'dark' ? '[LIGHT MODE]' : '[DARK MODE]';
-            label();
-            toggle.addEventListener('click', () => {
-                const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-                root.setAttribute('data-theme', next);
-                try { localStorage.setItem('theme', next); } catch (e) {}
-                label();
-            });
-            // follow system changes until the visitor picks a mode themselves
-            const mq = window.matchMedia && matchMedia('(prefers-color-scheme: dark)');
-            mq && mq.addEventListener && mq.addEventListener('change', e => {
-                let saved = null; try { saved = localStorage.getItem('theme'); } catch (err) {}
-                if (!saved) { root.setAttribute('data-theme', e.matches ? 'dark' : 'light'); label(); }
-            });
-        })();
-    </script>
+    <section class="block" id="work" aria-labelledby="work-title">
+      <h2 class="mono section-label" id="work-title"><span class="idx">03</span> Selected Work</h2>
+      <article class="story">
+        <img src="assets/event-horizon.jpg" width="960" height="540" alt="A glowing black hole and a dotted forecast line on the studio wall above Roman Yampolskiy and his host.">
+        <div>
+          <p class="mono">Decoded Genius &nbsp; / &nbsp; Visual effects</p>
+          <h2>Inside <em>the edit.</em></h2>
+          <p>Roman Yampolskiy compared predicting the future of AI to seeing past an event horizon. I built a 3D black hole on the studio wall and animated a dotted line that vanishes at its edge.</p>
+          <a class="link" href="https://www.youtube.com/watch?v=QJu1oiOAlzw&amp;t=107s" target="_blank" rel="noopener">Watch the episode <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <!-- Rounded down from public YouTube views, 23 December 2026. -->
+      <div class="work">
+        <a class="card" href="https://www.youtube.com/watch?v=QJu1oiOAlzw&amp;t=107s" target="_blank" rel="noopener">
+          <img src="assets/dg-roman-yampolskiy.jpg" loading="lazy" width="1280" height="720" alt="Roman Yampolskiy">
+          <span class="mono row">Decoded Genius <span class="views">900K views</span></span>
+          <h3>We’ll Be Dead in 2 Years <span class="arrow" aria-hidden="true">↗</span></h3>
+        </a>
+        <a class="card" href="https://www.youtube.com/watch?v=m8_dJwQgEgE&amp;t=7s" target="_blank" rel="noopener">
+          <img src="assets/dg-julian-lozos.jpg" loading="lazy" width="1280" height="720" alt="Julian Lozos">
+          <span class="mono row">Decoded Genius <span class="views">1.8M views</span></span>
+          <h3>Megaquake <span class="arrow" aria-hidden="true">↗</span></h3>
+        </a>
+        <a class="card" href="work/robert-pape/">
+          <img src="assets/dg-robert-pape.jpg" loading="lazy" width="960" height="540" alt="Robert Pape">
+          <span class="mono row">Decoded Genius <span class="views">2M views</span></span>
+          <h3>Is World War 3 About to Begin? <span class="arrow" aria-hidden="true">→</span></h3>
+        </a>
+        <a class="card" href="work/ai-scientist/">
+          <img src="assets/dg-ai-conscious.jpg" loading="lazy" width="960" height="540" alt="AI scientist on artificial consciousness">
+          <span class="mono row">Decoded Genius <span class="views">4.3M views</span></span>
+          <h3>After 2030, We’re Done <span class="arrow" aria-hidden="true">→</span></h3>
+        </a>
+        <a class="card" href="https://www.youtube.com/watch?v=xhN3f2nKhPc&amp;t=2665s" target="_blank" rel="noopener">
+          <img src="assets/tne-testosterone.jpg" loading="lazy" width="1280" height="720" alt="The Neuro Experience with Louisa Nicola">
+          <span class="mono row">The Neuro Experience <span class="views">26K views</span></span>
+          <h3>Testosterone After 50 <span class="arrow" aria-hidden="true">↗</span></h3>
+        </a>
+        <div class="pitch">
+          <h3>Have a project<br><em>in mind?</em></h3>
+          <a class="link" href="https://calendar.app.google/EAikFuzrUSNGPF1B8" target="_blank" rel="noopener">Book a call <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+    <details>
+      <summary><span class="idx">04</span> Experience</summary>
+      <ul class="rows">
+        <li><span class="date">DEC 2026 – <span class="now">NOW</span></span><span><span class="role">Video editor</span> · <a href="https://www.synthesia.io/" target="_blank" rel="noopener">Synthesia</a></span></li>
+        <li><span class="date">DEC 2026 – <span class="now">NOW</span></span><span><span class="role">Video editor</span> · <a href="https://prosperitypartners.io/" target="_blank" rel="noopener">Prosperity Partners</a></span></li>
+        <li><span class="date">NOV 2026 – <span class="now">NOW</span></span><span><span class="role">Post-production lead</span> · <a href="https://www.youtube.com/@louisanicola" target="_blank" rel="noopener">The Neuro Experience</a></span></li>
+        <li><span class="date">JUN 2026 – <span class="now">NOW</span></span><span><span class="role">VFX and graphics</span> · <a href="https://www.youtube.com/channel/UCUypvpIwu5S9eLTjUJlnKSA" target="_blank" rel="noopener">Decoded Genius Podcast</a></span></li>
+        <li><span class="date">MAY 2026 – <span class="now">NOW</span></span><span><span class="role">Video editor</span> · <a href="https://www.vincereportfolios.com/" target="_blank" rel="noopener">Vincere Portfolios</a></span></li>
+        <li><span class="date">APR 2025 – APR 2026</span><span><span class="role">CMO</span> · <a href="https://buildmyagent.io/" target="_blank" rel="noopener">BuildMyAgent</a><span class="win">$276K → $1.2M ARR</span></span></li>
+        <li><span class="date">APR 2025 – APR 2026</span><span><span class="role">Head of content</span> · <a href="https://www.youtube.com/@albertolgaard" target="_blank" rel="noopener">Albert Olgaard</a> &amp; <a href="https://www.youtube.com/@ollirasmussen" target="_blank" rel="noopener">Oliver Rasmussen</a></span></li>
+        <li><span class="date">DEC 2022 – MAR 2025</span><span><span class="role">Video editor</span> · <a href="https://www.instagram.com/contenthqmiami" target="_blank" rel="noopener">Short Form Team / Content HQ</a></span></li>
+      </ul>
+    </details>
+    <section class="contact row" id="contact">
+      <div>
+        <h2>Let’s talk <em>video.</em></h2>
+        <p>Tell me what you’re making and when you need it.</p>
+      </div>
+      <div class="actions">
+        <a class="button" href="https://calendar.app.google/EAikFuzrUSNGPF1B8" target="_blank" rel="noopener">Book a call <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="link" href="https://wa.me/48453300732" target="_blank" rel="noopener">WhatsApp <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap row">
+      <span>© <span id="year">2026</span> Igor Michalik-Lipka</span>
+      <span>Warsaw, Poland &nbsp; <span id="clock"></span></span>
+      <div class="actions">
+        <a href="https://x.com/michaliklipka" target="_blank" rel="noopener" aria-label="Igor on X">X</a>
+        <a href="https://www.instagram.com/igormichaliklipka/" target="_blank" rel="noopener">Instagram</a>
+        <button id="theme" type="button" hidden>Light mode</button>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/portfolio.js"></script>
 </body>
 </html>

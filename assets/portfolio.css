@@ -1,0 +1,172 @@
+@font-face { font-family: Instrument; src: url(fonts/instrument-serif-normal.woff2) format('woff2'); font-display: swap }
+@font-face { font-family: Instrument; src: url(fonts/instrument-serif-italic.woff2) format('woff2'); font-style: italic; font-display: swap }
+@font-face { font-family: Plex; src: url(fonts/ibm-plex-mono-normal.woff2) format('woff2'); font-display: swap }
+:root {
+  color-scheme: dark;
+  --paper: #0b0b0b; --ink: #f4f2ee; --copy: #c1bfba; --dim: #a3a29e;
+  --rule: #2b2b29; --red: #ef523d; --display: Instrument, 'Times New Roman', serif;
+  --gutter: clamp(22px, 5vw, 88px);
+  scroll-padding-top: 78px;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --paper: #faf9f5; --ink: #121211; --copy: #43403c; --dim: #615e58; --red: #bd3223; --rule: #d7d4cb;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, ul, dl, dd, figure { margin: 0 }
+body { background: var(--paper); color: var(--ink); font: 18px/1.48 Georgia, serif; -webkit-font-smoothing: antialiased }
+a { color: inherit; text-decoration: none }
+img { display: block; width: 100%; height: auto }
+button { color: inherit; background: none; border: 0; padding: 0; cursor: pointer }
+a, button, summary { touch-action: manipulation }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 5px }
+h1, h2, h3, .brand, dd { font: 400 1em/1 var(--display); letter-spacing: -.025em }
+.wrap { max-width: 1440px; padding-inline: var(--gutter); margin-inline: auto }
+.mono, .date, .link, .button, nav, footer, footer button, dt, summary {
+  font: 400 11px/1.45 Plex, monospace; text-transform: uppercase; letter-spacing: .075em;
+}
+.mono, .date, dt, footer { color: var(--dim) }
+.row, nav, .actions, .link, .button, .kicker { display: flex; align-items: center }
+.row { justify-content: space-between; gap: 20px }
+.link, .button { display: inline-flex; gap: 10px; min-height: 44px }
+.arrow { color: var(--red); font: 400 1.45em/1 Arial, sans-serif }
+.button { background: var(--ink); color: var(--paper); padding: 0 23px; min-height: 50px; gap: 24px; font-size: 12px; letter-spacing: .05em }
+.button .arrow { color: inherit }
+.button:hover { background: var(--red); color: #090909 }
+[data-theme="light"] .button:hover { color: white }
+.link:hover, nav a:hover, footer a:hover, button:hover, summary:hover, .rows a:hover, .card:hover h3 { color: var(--red) }
+header { position: sticky; top: 0; z-index: 3; background: var(--paper); border-bottom: 1px solid var(--rule) }
+header .wrap { min-height: 76px }
+.brand { font-size: 26px; letter-spacing: -.015em }
+nav { gap: clamp(24px, 3vw, 52px); color: var(--copy) }
+nav a { padding-block: 13px }
+nav .link { color: var(--ink); position: relative }
+nav .link::after { content: ''; position: absolute; bottom: 8px; height: 1px; background: var(--red); width: 100% }
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; align-items: center; padding-block: clamp(64px, 7.3vw, 112px) }
+.kicker { gap: 10px }
+.kicker::before { content: ''; width: 7px; height: 7px; background: var(--red); border-radius: 50% }
+h1 { font-size: clamp(64px, 7.3vw, 112px); line-height: .96; margin: .29em 0 .26em }
+em { font-weight: 400 }
+.intro, .story p:not(.mono), .contact p { color: var(--copy); max-width: 43ch; font-size: clamp(17px, 1.43vw, 21px); text-wrap: pretty }
+.actions { gap: clamp(22px, 2.4vw, 40px); margin-top: 34px }
+.numbers { align-self: center }
+.section-label { display: flex; align-items: center; gap: 13px; font-size: 11px; letter-spacing: .1em }
+.section-label::after { content: ''; height: 1px; flex: 1; background: var(--rule); margin-left: 8px }
+.idx { color: var(--red) }
+dl { display: grid; grid-template-columns: 1fr 1fr; margin-top: 13px }
+dl div { display: flex; flex-direction: column-reverse; gap: 11px; padding: 28px 0 32px }
+dl div:nth-child(even) { padding-left: 15%; border-left: 1px solid var(--rule) }
+dl div:nth-child(n+3) { border-top: 1px solid var(--rule) }
+dd { font-size: clamp(54px, 6.3vw, 94px); line-height: .97; letter-spacing: -.035em; font-variant-numeric: lining-nums }
+sup { font: 400 .58em/.9 var(--display); color: var(--red); vertical-align: top; margin-left: .04em }
+.logos { display: grid; grid-template-columns: repeat(6,1fr); list-style: none; padding: 0; margin: 47px 0 0 }
+.logos li { display: grid; grid-template-rows: 52px auto; place-items: center; gap: 21px; text-align: center }
+.logos li+li { border-left: 1px solid var(--rule) }
+.logos img { width: auto; height: 45px; max-width: 76%; object-fit: contain; opacity: .94 }
+.logos .wide { height: 37px }
+.logos .synth { height: 41px }
+.logos span { font-size: clamp(15px, 1.25vw, 19px); color: var(--copy); letter-spacing: -.015em; line-height: 1.1 }
+[data-theme="light"] .logos img { filter: invert(1) }
+.block { padding-top: clamp(76px, 8vw, 122px) }
+.story { display: grid; grid-template-columns: 1.32fr 1fr; align-items: center; gap: 7%; margin-top: 40px }
+h2 { font-size: clamp(50px, 5.3vw, 84px); line-height: 1.01 }
+.story h2 { margin: .35em 0; font-size: clamp(42px, 4.2vw, 67px) }
+.story .link { margin-top: 16px }
+.work { display: grid; grid-template-columns: repeat(3,1fr); column-gap: 22px; row-gap: 45px; margin-top: 40px }
+.card { display: block }
+.card img { aspect-ratio: 16 / 9; object-fit: cover; background: var(--rule) }
+.card .row { margin: 17px 0 10px; gap: 4px; letter-spacing: .03em }
+.views { color: var(--ink); white-space: nowrap }
+.card h3 { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: clamp(25px, 2.24vw, 34px) }
+.card .arrow { font-size: 18px }
+.pitch { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-left: 10%; border-left: 1px solid var(--rule) }
+.pitch h3 { font-size: clamp(35px, 3.4vw, 50px); margin-bottom: 23px }
+details { margin-top: 76px; border-block: 1px solid var(--rule) }
+summary { display: flex; justify-content: space-between; align-items: center; list-style: none; padding: 23px 0; cursor: pointer; gap: 13px }
+summary::-webkit-details-marker { display: none }
+summary::after { content: '+'; color: var(--red); font: 24px/1 Arial,sans-serif; margin-left: auto }
+details[open] summary::after { content: '−' }
+.rows { list-style: none; padding: 0 0 22px }
+.rows li { display: grid; grid-template-columns: 24% 1fr; align-items: baseline; padding-block: 16px; border-top: 1px solid var(--rule) }
+.role { color: var(--copy) }
+.rows a { text-decoration: underline; text-underline-offset: .24em; text-decoration-color: var(--dim) }
+.win { margin-left: 15px; font: 12px Plex, monospace; color: var(--dim) }
+.contact { padding-block: clamp(65px, 8vw, 124px); flex-wrap: wrap }
+.contact p { margin-top: 18px }
+.contact .actions { margin: 0 }
+footer { border-top: 1px solid var(--rule) }
+footer .row { padding-block: 24px; flex-wrap: wrap }
+footer .actions { margin: 0; gap: 25px }
+footer a, footer button { padding: 12px 0 }
+@media (max-width: 990px) {
+  .hero { gap: 4% }
+  .numbers dt, .card .row { font-size: 10px; letter-spacing: .02em }
+  dl div:nth-child(even) { padding-left: 10% }
+  .logos { grid-template-columns: repeat(3, 1fr); row-gap: 36px }
+  .logos li:nth-child(4) { border: none }
+  .story { gap: 4%; grid-template-columns: 1.1fr 1fr }
+  .work { column-gap: 15px }
+  .rows li { grid-template-columns: 200px 1fr }
+  .actions { gap: 20px }
+  .button { padding: 0 18px; gap: 14px }
+}
+@media (max-width: 760px) {
+  :root { scroll-padding-top: 64px }
+  header .wrap { min-height: 63px }
+  .brand { font-size: 23px }
+  nav a:not(.link) { display: none }
+  .hero, .story { grid-template-columns: 1fr; gap: 55px }
+  .hero { padding-block: 55px }
+  h1 { font-size: clamp(57px, 14vw, 85px); margin: .38em 0 .32em }
+  .actions { margin-top: 27px }
+  .intro { max-width: 42ch }
+  dl { margin-top: 8px }
+  dl div { padding: 20px 0 21px; gap: 9px }
+  dd { font-size: clamp(51px, 12vw, 71px) }
+  .logos { margin-top: 32px }
+  .story { gap: 30px; margin-top: 28px }
+  .story h2 { margin-block: 17px }
+  .work { grid-template-columns: 1fr; row-gap: 36px; margin-top: 28px }
+  .card .row { font-size: 11px; margin: 14px 0 8px }
+  .card h3 { font-size: 30px }
+  .pitch { display: none }
+  .rows li { grid-template-columns: 1fr; gap: 7px; font-size: 16px }
+  .win { display: block; margin: 8px 0 0 }
+  details { margin-top: 50px }
+  .contact { display: grid; gap: 26px }
+  footer .row { gap: 5px }
+}
+@media (max-width: 540px) {
+  .logos { grid-template-columns: repeat(2, 1fr) }
+  .logos li { gap: 12px }
+  .logos li:nth-child(odd) { border: none }
+  .logos li:nth-child(even) { border-left: 1px solid var(--rule) }
+  .logos img { height: 39px }
+  .logos .wide { height: 31px }
+  .logos .synth { height: 34px }
+}
+@media (max-width: 370px) {
+  :root { --gutter: 16px }
+  .brand { font-size: 20px }
+  .actions { gap: 14px }
+  .link, .button { font-size: 10px; gap: 8px }
+  .numbers dt { font-size: 9px }
+  .logos span { font-size: 14px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  a, h3, button { transition: background-color .18s, color .18s }
+}
+
+.project { max-width: 1180px; padding-block: clamp(30px, 5vw, 75px) }
+.project h1 { font-size: clamp(50px, 6vw, 88px); text-wrap: balance; line-height: 1.05 }
+.project .story { margin: 30px 0 56px }
+.project h2 { font-size: 11px; margin: 0 0 14px; letter-spacing: .1em }
+.project h2:not(:first-child) { margin-top: 32px }
+.project .media { display: block }
+.project .media .link { margin: 6px 0 0 }
+.project .media:hover .link { color: var(--red) }
+.project .next { border-top: 1px solid var(--rule); padding-top: 25px; flex-wrap: wrap }
+.project .next a { font: 30px/1.1 var(--display) }
+.project .next a:hover { color: var(--red) }
+.project .next .arrow { font-size: 20px; margin-left: .3em }
