@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,7 +15,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script>
     try {
-      if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+      if (localStorage.getItem('igor-portfolio-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
   <link rel="stylesheet" href="assets/portfolio.css">
@@ -23,51 +23,82 @@
 <body id="top">
   <header>
     <div class="wrap row">
-      <a class="brand" href="#top">Igor Michalik-Lipka</a>
+      <a class="brand" href="#top" aria-label="Igor Michalik-Lipka, home">IGOR</a>
       <nav aria-label="Main">
-        <a href="#clients">Clients</a>
         <a href="#work">Work</a>
-        <a href="#contact">Contact</a>
-        <a class="link" href="https://calendar.app.google/EAikFuzrUSNGPF1B8" target="_blank" rel="noopener">Book a call <span class="arrow" aria-hidden="true">↗</span></a>
+        <a href="#about">About</a>
+        <a class="link" href="https://calendar.app.google/EAikFuzrUSNGPF1B8" target="_blank" rel="noopener">Book a call</a>
       </nav>
     </div>
   </header>
-  <main class="wrap">
+  <main>
     <section class="hero" aria-labelledby="headline">
+      <div class="guides" aria-hidden="true">
+        <span>35mm · f/1.8</span><span>24p · 180°</span>
+        <span>ISO 200 · 5600K</span><span>Warsaw · PL</span>
+      </div>
       <div class="bio">
-        <h1 id="headline">I'm Igor<span>.</span></h1>
-        <p class="intro">I edit podcasts and product videos. When an idea is hard to explain, I show it on screen.</p>
+        <h1 id="headline">I'm Igor. I edit videos<br> people want to finish.</h1>
+        <p>My work on podcasts, product launches and ads has earned over 300 million views.</p>
         <div class="actions">
-          <a class="link primary" href="https://calendar.app.google/EAikFuzrUSNGPF1B8" target="_blank" rel="noopener">Book a call <span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="link" href="#work">See my work <span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="link primary" href="https://calendar.app.google/EAikFuzrUSNGPF1B8" target="_blank" rel="noopener">Book a call <span aria-hidden="true">→</span></a>
+          <a class="link" href="#work">See my work</a>
         </div>
       </div>
-      <figure class="comparison">
-        <div class="frame">
-          <img src="assets/event-horizon.jpg" width="960" height="540" fetchpriority="high" alt="A black hole and forecast line appear behind the speakers on Decoded Genius.">
-          <img class="original" src="assets/studio-before.jpg" width="960" height="408" alt="The same studio before visual effects, with the lighting rig in view." hidden>
-          <div class="wipe" aria-hidden="true" hidden>
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M13 12l-4 4 4 4m6-8 4 4-4 4"/>
-            </svg>
-          </div>
-          <input type="range" min="0" max="100" value="17" aria-label="Compare the original shot with my visual effects" hidden>
-        </div>
-        <figcaption class="row">
-          <span>Decoded Genius <span class="credit">/ VFX</span></span>
-          <div class="switch" hidden>
-            <button type="button" data-position="100">Before</button>
-            <button type="button" data-position="0">After</button>
-          </div>
-        </figcaption>
-      </figure>
+      <div class="reel" role="group" aria-label="Video excerpts">
+          <button type="button" class="clip clip-0" data-id="orbit" aria-label="Preview Moon to Mars for Decoded Genius">
+            <span class="shot">
+              <img src="assets/reel/orbit.jpg" width="560" height="316" alt="">
+              <video muted playsinline loop preload="none" aria-hidden="true"></video>
+            </span>
+            <span class="byline"><img src="assets/logos/decoded.png" alt="" width="28" height="28"><span><strong>Moon to Mars</strong><small>Decoded Genius</small></span></span>
+          </button>
+          <button type="button" class="clip clip-1" data-id="investor" aria-label="Preview Invest Like a Billionaire for Vincere Portfolios">
+            <span class="shot">
+              <img src="assets/reel/investor.jpg" width="560" height="316" alt="">
+              <video muted playsinline loop preload="none" aria-hidden="true"></video>
+            </span>
+            <span class="byline"><img src="assets/logos/vincere.png" alt="" width="28" height="28"><span><strong>Invest Like a Billionaire</strong><small>Vincere Portfolios</small></span></span>
+          </button>
+          <button type="button" class="clip clip-2" data-id="rena" aria-label="Preview Dr. Rena Malik for The Neuro Experience">
+            <span class="shot">
+              <img src="assets/reel/rena.jpg" width="560" height="316" alt="">
+              <video muted playsinline loop preload="none" aria-hidden="true"></video>
+            </span>
+            <span class="byline"><img src="assets/logos/tne.png" alt="" width="28" height="28"><span><strong>Dr. Rena Malik</strong><small>The Neuro Experience</small></span></span>
+          </button>
+          <button type="button" class="clip clip-3" data-id="syren" aria-label="Preview Introducing Syren for Synthesia">
+            <span class="shot">
+              <img src="assets/reel/syren.jpg" width="560" height="316" alt="">
+              <video muted playsinline loop preload="none" aria-hidden="true"></video>
+            </span>
+            <span class="byline"><img src="assets/logos/synthesia.png" alt="" width="28" height="28"><span><strong>Introducing Syren</strong><small>Synthesia</small></span></span>
+          </button>
+          <button type="button" class="clip clip-4" data-id="prosperity" aria-label="Preview The trading desk for Prosperity Partners">
+            <span class="shot">
+              <img src="assets/reel/prosperity.jpg" width="560" height="316" alt="">
+              <video muted playsinline loop preload="none" aria-hidden="true"></video>
+            </span>
+            <span class="byline"><img src="assets/logos/prosperity-partners.png" alt="" width="28" height="28"><span><strong>The trading desk</strong><small>Prosperity Partners</small></span></span>
+          </button>
+          <button type="button" class="clip clip-5" data-id="abud" aria-label="Preview Dr. Abud Bakri for The Neuro Experience">
+            <span class="shot">
+              <img src="assets/reel/abud.jpg" width="560" height="316" alt="">
+              <video muted playsinline loop preload="none" aria-hidden="true"></video>
+            </span>
+            <span class="byline"><img src="assets/logos/tne.png" alt="" width="28" height="28"><span><strong>Dr. Abud Bakri</strong><small>The Neuro Experience</small></span></span>
+          </button>
+          <button type="button" class="clip clip-6" data-id="market" aria-label="Preview Market cycles for Vincere Portfolios">
+            <span class="shot">
+              <img src="assets/reel/market.jpg" width="560" height="316" alt="">
+              <video muted playsinline loop preload="none" aria-hidden="true"></video>
+            </span>
+            <span class="byline"><img src="assets/logos/vincere.png" alt="" width="28" height="28"><span><strong>Market cycles</strong><small>Vincere Portfolios</small></span></span>
+          </button>
+      </div>
     </section>
-
-    <section class="block" id="clients" aria-labelledby="clients-title">
-      <div class="row heading">
-        <h2 id="clients-title">Who I’ve worked with</h2>
-        <p>4 years editing <span>·</span> 300M+ views</p>
-      </div>
+    <section class="clients" aria-labelledby="clients-title">
+      <h2 class="mono" id="clients-title">I’ve worked with</h2>
       <ul class="logos">
         <li><img class="synth" src="assets/marks/synthesia.png" alt=""><span>Synthesia</span></li>
         <li><img src="assets/marks/revive.png" alt=""><span>Revive</span></li>
@@ -78,7 +109,32 @@
       </ul>
     </section>
 
-    <section class="block" id="work" aria-labelledby="work-title">
+    <section id="work" class="showcase" aria-label="Editing reel">
+      <div class="tracks" aria-hidden="true">
+        <i>BG_main</i><i>VID_clip_01.mp4</i><i>ADJ_grade</i><i>FX_01</i>
+        <i>TXT_headline</i><i>VO_main</i><i>SFX_01</i><i>ADJ_levels</i><i>AUD_music</i>
+      </div>
+      <div class="wrap stage">
+        <div class="categories" role="group" aria-label="Choose an editing category">
+          <button type="button" data-clip="orbit" aria-pressed="true">Visual effects</button>
+          <button type="button" data-clip="abud" aria-pressed="false">Trailers</button>
+          <button type="button" data-clip="market" aria-pressed="false">Ad creative</button>
+          <button type="button" data-clip="syren" aria-pressed="false">Product videos</button>
+          <button type="button" data-clip="investor" aria-pressed="false">Video editing</button>
+        </div>
+        <figure>
+          <button class="feature" type="button" aria-label="Enlarge selected video">
+            <video muted playsinline loop preload="none" poster="assets/reel/orbit.jpg" aria-hidden="true"></video>
+            <span class="tag">Visual effects</span>
+          </button>
+          <figcaption class="row">
+            <span aria-live="polite"><strong>Moon to Mars</strong><small>Decoded Genius</small></span>
+            <button type="button" class="motion" aria-label="Play preview">Play</button>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="wrap block" id="selected" aria-labelledby="work-title">
       <div class="row heading">
         <h2 id="work-title">Selected Work</h2>
         <p>5 videos <span>·</span> 9.1M+ views</p>
@@ -112,6 +168,19 @@
         </a>
       </div>
     </section>
+    <section class="wrap about" id="about">
+      <div>
+        <h2>What I edit.</h2>
+        <p>I’m Igor Michalik-Lipka, a video editor and VFX artist based in Warsaw. You work directly with me, from the first cut to the final export.</p>
+      </div>
+      <ol>
+        <li><h3>Podcasts &amp; YouTube</h3><p>I cut full episodes and build trailers around the moments that make you want to hear the rest.</p></li>
+        <li><h3>Product launches</h3><p>I turn screen recordings and demos into a clear walkthrough of what your product does.</p></li>
+        <li><h3>Visual effects</h3><p>I build graphics into the shot, like the planets behind Tim Draper as he talks about space travel.</p></li>
+        <li><h3>Paid ads &amp; short-form</h3><p>I cut different openings from the same footage so you can test which one holds attention.</p></li>
+      </ol>
+    </section>
+    <div class="wrap">
     <details>
       <summary>Experience</summary>
       <ul class="rows">
@@ -126,12 +195,13 @@
       </ul>
     </details>
     <section class="contact row" id="contact">
-      <h2>I’m open for new projects.</h2>
+      <h2>Let’s talk about your next video.</h2>
       <div class="actions">
         <a class="link primary" href="https://calendar.app.google/EAikFuzrUSNGPF1B8" target="_blank" rel="noopener">Book a call <span class="arrow" aria-hidden="true">↗</span></a>
         <a class="link" href="https://wa.me/48453300732" target="_blank" rel="noopener">WhatsApp <span class="arrow" aria-hidden="true">↗</span></a>
       </div>
     </section>
+    </div>
   </main>
   <footer>
     <div class="wrap row">
@@ -140,10 +210,22 @@
       <div class="actions">
         <a href="https://x.com/michaliklipka" target="_blank" rel="noopener" aria-label="Igor on X">X</a>
         <a href="https://www.instagram.com/igormichaliklipka/" target="_blank" rel="noopener">Instagram</a>
-        <button id="theme" type="button" hidden>Light mode</button>
+        <button id="theme" type="button" hidden>Dark mode</button>
       </div>
     </div>
   </footer>
+  <dialog aria-labelledby="clip-name">
+    <div class="row">
+      <span><strong id="clip-name"></strong><small id="clip-credit"></small></span>
+      <button class="close" type="button" aria-label="Close preview" autofocus>×</button>
+    </div>
+    <video muted loop playsinline controls aria-label="Silent portfolio excerpt"></video>
+    <div class="row">
+      <button type="button" class="prev">← Previous</button>
+      <span class="count"></span>
+      <button type="button" class="next-clip">Next →</button>
+    </div>
+  </dialog>
   <script src="assets/portfolio.js"></script>
 </body>
 </html>

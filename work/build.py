@@ -19,7 +19,7 @@ PROJECTS = [
 ]
 
 PAGE = """<!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -29,7 +29,7 @@ PAGE = """<!doctype html>
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <script>
     try {{
-      if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+      if (localStorage.getItem('igor-portfolio-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     }} catch {{}}
   </script>
   <link rel="stylesheet" href="../../assets/portfolio.css">
@@ -37,7 +37,7 @@ PAGE = """<!doctype html>
 <body>
   <header>
     <div class="wrap row">
-      <a class="brand" href="../../">Igor Michalik-Lipka</a>
+      <a class="brand" href="../../" aria-label="Igor Michalik-Lipka, home">IGOR</a>
       <nav aria-label="Main">
         <a href="../../#work">Selected work</a>
         <a class="link" href="https://calendar.app.google/EAikFuzrUSNGPF1B8" target="_blank" rel="noopener">Book a call <span class="arrow" aria-hidden="true">↗</span></a>
