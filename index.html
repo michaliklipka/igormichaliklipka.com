@@ -35,26 +35,39 @@
   <main class="wrap">
     <section class="hero" aria-labelledby="headline">
       <div class="bio">
-        <h1 id="headline">I’m Igor Michalik-Lipka.</h1>
-        <p class="intro">I edit videos for Synthesia and create the visuals behind the guests on Decoded Genius.</p>
+        <h1 id="headline">I'm Igor<span>.</span></h1>
+        <p class="intro">I edit podcasts and product videos. When an idea is hard to explain, I show it on screen.</p>
         <div class="actions">
-          <a class="link" href="https://calendar.app.google/EAikFuzrUSNGPF1B8" target="_blank" rel="noopener">Book a call with me <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="link primary" href="https://calendar.app.google/EAikFuzrUSNGPF1B8" target="_blank" rel="noopener">Book a call <span class="arrow" aria-hidden="true">↗</span></a>
           <a class="link" href="#work">See my work <span class="arrow" aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <div class="numbers">
-        <h2 class="mono">The numbers</h2>
-        <dl>
-          <div><dt>Total video views</dt><dd>300M<sup>+</sup></dd></div>
-          <div><dt>Years editing</dt><dd>4</dd></div>
-          <div><dt>Views on selected work</dt><dd>9.1M<sup>+</sup></dd></div>
-          <div><dt>Views on one episode</dt><dd>4.3M<sup>+</sup></dd></div>
-        </dl>
-      </div>
+      <figure class="comparison">
+        <div class="frame">
+          <img src="assets/event-horizon.jpg" width="960" height="540" fetchpriority="high" alt="A black hole and forecast line appear behind the speakers on Decoded Genius.">
+          <img class="original" src="assets/studio-before.jpg" width="960" height="408" alt="The same studio before visual effects, with the lighting rig in view." hidden>
+          <div class="wipe" aria-hidden="true" hidden>
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M13 12l-4 4 4 4m6-8 4 4-4 4"/>
+            </svg>
+          </div>
+          <input type="range" min="0" max="100" value="17" aria-label="Compare the original shot with my visual effects" hidden>
+        </div>
+        <figcaption class="row">
+          <span>Decoded Genius <span class="credit">/ VFX</span></span>
+          <div class="switch" hidden>
+            <button type="button" data-position="100">Before</button>
+            <button type="button" data-position="0">After</button>
+          </div>
+        </figcaption>
+      </figure>
     </section>
 
     <section class="block" id="clients" aria-labelledby="clients-title">
-      <h2 class="mono section-label" id="clients-title"><span class="idx">02</span> Selected clients</h2>
+      <div class="row heading">
+        <h2 id="clients-title">Who I’ve worked with</h2>
+        <p>4 years editing <span>·</span> 300M+ views</p>
+      </div>
       <ul class="logos">
         <li><img class="synth" src="assets/marks/synthesia.png" alt=""><span>Synthesia</span></li>
         <li><img src="assets/marks/revive.png" alt=""><span>Revive</span></li>
@@ -66,16 +79,10 @@
     </section>
 
     <section class="block" id="work" aria-labelledby="work-title">
-      <h2 class="mono section-label" id="work-title"><span class="idx">03</span> Selected Work</h2>
-      <article class="story">
-        <img src="assets/event-horizon.jpg" width="960" height="540" alt="A glowing black hole and a dotted forecast line on the studio wall above Roman Yampolskiy and his host.">
-        <div>
-          <p class="mono">Decoded Genius &nbsp; / &nbsp; Visual effects</p>
-          <h3>The event horizon</h3>
-          <p>I built a 3D black hole on the studio wall to illustrate Roman Yampolskiy’s point about the limits of prediction.</p>
-          <a class="link" href="https://www.youtube.com/watch?v=QJu1oiOAlzw&amp;t=107s" target="_blank" rel="noopener">Watch the episode <span class="arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </article>
+      <div class="row heading">
+        <h2 id="work-title">Selected Work</h2>
+        <p>5 videos <span>·</span> 9.1M+ views</p>
+      </div>
       <!-- Rounded down from public YouTube views, 23 December 2026. -->
       <div class="work">
         <a class="card" href="https://www.youtube.com/watch?v=QJu1oiOAlzw&amp;t=107s" target="_blank" rel="noopener">
@@ -106,7 +113,7 @@
       </div>
     </section>
     <details>
-      <summary><span class="idx">04</span> Experience</summary>
+      <summary>Experience</summary>
       <ul class="rows">
         <li><span class="date">DEC 2026 – <span class="now">NOW</span></span><span><span class="role">Video editor</span> · <a href="https://www.synthesia.io/" target="_blank" rel="noopener">Synthesia</a></span></li>
         <li><span class="date">DEC 2026 – <span class="now">NOW</span></span><span><span class="role">Video editor</span> · <a href="https://prosperitypartners.io/" target="_blank" rel="noopener">Prosperity Partners</a></span></li>
@@ -121,7 +128,7 @@
     <section class="contact row" id="contact">
       <h2>I’m open for new projects.</h2>
       <div class="actions">
-        <a class="link" href="https://calendar.app.google/EAikFuzrUSNGPF1B8" target="_blank" rel="noopener">Book a call <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="link primary" href="https://calendar.app.google/EAikFuzrUSNGPF1B8" target="_blank" rel="noopener">Book a call <span class="arrow" aria-hidden="true">↗</span></a>
         <a class="link" href="https://wa.me/48453300732" target="_blank" rel="noopener">WhatsApp <span class="arrow" aria-hidden="true">↗</span></a>
       </div>
     </section>
