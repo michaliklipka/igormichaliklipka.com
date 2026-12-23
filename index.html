@@ -136,13 +136,16 @@
         
 
         /* latest work: clickable thumbnails */
-        .work { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .work { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
         .thumb { display: block; color: var(--fg); text-decoration: none; }
         .thumb:hover { opacity: 1; }
         .thumb .img { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line); background: #000; }
         .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
         .thumb:hover img { transform: scale(1.03); }
         .thumb .play { position: absolute; left: 12px; bottom: 12px; background: #000; color: #fff; font-size: 16px; font-weight: 700; padding: 7px 11px; line-height: 1; }
+        @media (min-width: 641px) {
+            .thumb .play { left: 6px; bottom: 6px; font-size: 12px; padding: 4px 6px; }
+        }
         .thumb .cap { display: block; margin-top: 10px; font-size: 14px; }
         .thumb:hover .cap { text-decoration: underline; text-underline-offset: 3px; }
 
@@ -208,11 +211,20 @@
         <section>
             <h2>SELECTED WORK:</h2>
             <div class="work">
+                <a class="thumb" href="https://www.youtube.com/watch?v=QJu1oiOAlzw&amp;t=107s" target="_blank" rel="noopener">
+                    <span class="img"><img src="assets/dg-roman-yampolskiy.jpg" alt="Decoded Genius with Roman Yampolskiy: This AI Safety Expert Makes a Prediction No One Saw Coming" loading="lazy" width="1280" height="720"><span class="play">▶ 899K VIEWS</span></span>
+                </a>
+                <a class="thumb" href="https://www.youtube.com/watch?v=m8_dJwQgEgE&amp;t=7s" target="_blank" rel="noopener">
+                    <span class="img"><img src="assets/dg-julian-lozos.jpg" alt="Decoded Genius with earthquake expert Julian Lozos: Is the Big One About to Hit?" loading="lazy" width="1280" height="720"><span class="play">▶ 1.8M VIEWS</span></span>
+                </a>
                 <a class="thumb" href="work/robert-pape/">
                     <span class="img"><img src="assets/dg-robert-pape.jpg" alt="Robert Pape: Is World War 3 About To Begin?" loading="lazy" width="960" height="540"><span class="play">▶ 1.9M VIEWS</span></span>
                 </a>
                 <a class="thumb" href="work/ai-scientist/">
                     <span class="img"><img src="assets/dg-ai-conscious.jpg" alt="No, AI Isn't Conscious; It's Actually Much Worse" loading="lazy" width="960" height="540"><span class="play">▶ 3.4M VIEWS</span></span>
+                </a>
+                <a class="thumb" href="https://www.youtube.com/watch?v=xhN3f2nKhPc&amp;t=2665s" target="_blank" rel="noopener">
+                    <span class="img"><img src="assets/tne-testosterone.jpg" alt="The Neuro Experience with Louisa Nicola: Dr. Explains Why Testosterone Is King for Men Over 50" loading="lazy" width="1280" height="720"><span class="play">▶ 26K VIEWS</span></span>
                 </a>
             </div>
         </section>
