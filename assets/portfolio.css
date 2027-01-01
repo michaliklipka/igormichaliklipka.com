@@ -52,13 +52,40 @@ nav { gap: 11px; font-size: 13px; font-weight: 490; letter-spacing: -.02em }
   line-height: 1.28;
   letter-spacing: -.045em;
 }
-.profile h1 a { color: var(--copy); gap: .32em }
+.profile h1 a { color: var(--copy); gap: .32em; transition: color .24s ease }
+.handle-arrow {
+  width: .82em;
+  height: .82em;
+  stroke-width: 2.8;
+  opacity: 0;
+  transform: translate(-.24em,.24em);
+  transition: opacity .2s ease, transform .3s cubic-bezier(.2,.8,.2,1);
+}
+.profile h1 a:is(:hover,:focus-visible) { color: var(--ink) }
+.profile h1 a:is(:hover,:focus-visible) .handle-arrow { opacity: 1; transform: translate(0,0) }
 .profile h1 a::before { content: '/'; color: #414141; font-weight: 400 }
 .profile h1 img { width: 1.1em; height: 1.1em; border: 2px solid #404040 }
 .profile h1 img,.rows img { border-radius: 50% }
 p { color: var(--copy); max-width: 560px; line-height: 1.65; text-wrap: pretty; margin-top: 14px }
 .profile p,.location { max-width: none; color: var(--copy); font-size: 17px; line-height: 1.6; letter-spacing: -.015em }
 .profile p { margin-top: 15px }
+.vidagent {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  gap: 5px;
+  padding: 3px 9px 3px 5px;
+  margin: -2px 1px 0;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: #8882;
+  color: var(--ink);
+  font-size: .88em;
+  font-weight: 540;
+  line-height: 1.25;
+}
+.vidagent:is(:hover,:focus-visible) { background: #8884 }
+.vidagent img { border-radius: 5px }
 .location { display: flex; align-items: center; gap: 10px; margin-top: 3px }
 .ico { display: grid; place-items: center; width: 18px; height: 26px }
 .ico svg { width: 1.06em; height: 1.06em }
