@@ -37,7 +37,6 @@ PAGE = """<!doctype html>
 <body>
   <header>
     <nav aria-label="Main">
-      <a class="brand" href="../../index.html#top">IGOR</a>
       <div class="nav-links">
         <a href="../../index.html#projects">Work</a>
         <a href="../../index.html#experience">Experience</a>

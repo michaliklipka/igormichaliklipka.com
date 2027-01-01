@@ -35,13 +35,12 @@ header {
   position: fixed;
   inset: 14px 0 auto;
   z-index: 4;
-  width: min(92%,660px);
+  width: min(92%,560px);
   margin-inline: auto;
 }
-nav,.nav-links,.brand,.reel,.book,.actions,.profile h1 a,.filters,.row { display: flex; align-items: center }
+nav,.nav-links,.reel,.book,.actions,.profile h1 a,.filters,.row { display: flex; align-items: center }
 nav {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  justify-content: space-between;
   height: 58px;
   padding: 0 8px 0 20px;
   border: 1px solid #ffffff1a;
@@ -50,15 +49,13 @@ nav {
   backdrop-filter: blur(20px);
   box-shadow: 0 5px 32px #0003;
 }
-.brand { justify-self: start; color: white; font-size: 21px; font-weight: 710; letter-spacing: -.052em }
 .nav-links { gap: 22px; color: #c2c2c7; font-size: 14px; font-weight: 530; letter-spacing: -.022em }
 .nav-links a { padding-block: 10px }
-.nav-links a:hover,.brand:hover { color: white }
+.nav-links a:hover { color: white }
 .book { height: 41px; border-radius: 30px; white-space: nowrap }
 .book { display: inline-flex; align-items: center; padding-inline: 19px; gap: 8px; background: #f7f7f5; color: #111; font-weight: 600; font-size: 13px; box-shadow: 0 0 26px #fff3, 0 4px 16px #0005 }
 .book:hover { background: white; color: black; transform: translateY(-2px); box-shadow: 0 0 25px #fff5 }
 nav .book {
-  justify-self: end;
   height: 36px;
   padding-inline: 13px;
   border: 1px solid #ffffff1a;
@@ -271,8 +268,7 @@ footer .row > span:first-child { margin-right: auto }
   .work-title { width: 100%; justify-content: space-between }
 
   header { top: 9px; width: calc(100% - 20px) }
-  nav { display: flex; justify-content: space-between; height: 50px; padding: 0 6px 0 14px; border-radius: 15px }
-  .brand { font-size: 18px }
+  nav { height: 50px; padding: 0 6px 0 14px; border-radius: 15px }
   .nav-links { font-size: 12px; gap: 13px }
   nav .book { padding-inline: 10px; height: 34px; gap: 5px }
   .book { padding-inline: 14px; font-size: 12px }
