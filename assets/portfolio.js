@@ -29,7 +29,6 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 const clock = document.getElementById('clock');
 if (clock) {
-  const age = document.getElementById('age');
   const editingYears = document.getElementById('editing-years');
   const timeZone = 'Europe/Warsaw';
   const date = new Intl.DateTimeFormat('en-GB', { timeZone, year: 'numeric', month: 'numeric', day: 'numeric' });
@@ -39,7 +38,6 @@ if (clock) {
     const [day, month, year] = date.format(now).split('/').map(Number);
     const beforeBirthday = month < 9 || (month === 9 && day < 23);
     const yearsOld = year - 2005 - (beforeBirthday ? 1 : 0);
-    age.textContent = yearsOld;
     editingYears.textContent = (yearsOld - 14) + '+';
     clock.textContent = time.format(now);
   }
