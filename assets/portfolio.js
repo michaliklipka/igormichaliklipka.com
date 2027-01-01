@@ -12,20 +12,21 @@ toggle.addEventListener('click', () => {
 });
 document.getElementById('year').textContent = new Date().getFullYear();
 
-const age = document.getElementById('age');
-if (age) {
-  const today = new Date();
-  const birthdayPassed = today.getMonth() > 8 || (today.getMonth() === 8 && today.getDate() >= 23);
-  age.textContent = today.getFullYear() - 2005 - (birthdayPassed ? 0 : 1);
-}
-
 const clock = document.getElementById('clock');
 if (clock) {
-  const formatter = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Europe/Warsaw', hour: '2-digit', minute: '2-digit'
-  });
+  const age = document.getElementById('age');
+  const editingYears = document.getElementById('editing-years');
+  const timeZone = 'Europe/Warsaw';
+  const date = new Intl.DateTimeFormat('en-GB', { timeZone, year: 'numeric', month: 'numeric', day: 'numeric' });
+  const time = new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', minute: '2-digit' });
   function tick() {
-    clock.textContent = formatter.format(new Date());
+    const now = new Date();
+    const [day, month, year] = date.format(now).split('/').map(Number);
+    const beforeBirthday = month < 9 || (month === 9 && day < 23);
+    const yearsOld = year - 2005 - (beforeBirthday ? 1 : 0);
+    age.textContent = yearsOld;
+    editingYears.textContent = (yearsOld - 14) + '+';
+    clock.textContent = time.format(now);
   }
   tick();
   setInterval(tick, 1000);
