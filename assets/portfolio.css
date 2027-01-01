@@ -118,7 +118,7 @@ nav .book {
     radial-gradient(ellipse 44% 42% at 76% 54%, #000b, transparent),
     linear-gradient(#000a, #0005 24%, #0006 69%, var(--paper));
 }
-.film { position: absolute; inset: 0; z-index: -2; pointer-events: none; display: flex; justify-content: space-around; overflow: hidden; mask: radial-gradient(circle,#000 48%,transparent 57%) 0 0 / 3px 3px; filter: grayscale(1) contrast(1.06) brightness(.87) }
+.film { position: absolute; inset: 0; z-index: -2; pointer-events: none; opacity: .85; display: flex; justify-content: space-around; overflow: hidden; mask: radial-gradient(circle,#000 48%,transparent 57%) 0 0 / 3px 3px; filter: grayscale(1) contrast(1.06) brightness(.87) }
 .film > div { position: relative; width: 14%; container-type: inline-size; opacity: .64; transition: translate .8s cubic-bezier(.2,.72,.24,1), opacity .6s; translate: 0 var(--offset,0px) }
 .film > div::before { left: 0 }
 .film > div::before,.film > div::after { position: absolute; content: ''; width: 5.5%; top: -80px; bottom: -80px; background: repeating-linear-gradient(#909090 0 4cqw,transparent 4cqw 9cqw) }
