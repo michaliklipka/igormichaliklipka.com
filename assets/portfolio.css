@@ -19,8 +19,8 @@
 }
 * { box-sizing: border-box }
 body,h1,h2,p,ul { margin: 0 }
-body,dialog { background: var(--paper); color: var(--ink); font: 16px/1.5 Inter,Arial,sans-serif; letter-spacing: -.025em; -webkit-font-smoothing: antialiased }
-img,video { display: block; max-width: 100%; object-fit: cover }
+body { background: var(--paper); color: var(--ink); font: 16px/1.5 Inter,Arial,sans-serif; letter-spacing: -.025em; -webkit-font-smoothing: antialiased }
+img { display: block; max-width: 100%; object-fit: cover }
 svg { width: 1em; height: 1em; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0 }
 a { color: inherit; text-decoration: none }
 button { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer }
@@ -38,7 +38,7 @@ header {
   width: min(92%,560px);
   margin-inline: auto;
 }
-nav,.nav-links,.reel,.book,.actions,.profile h1 a,.filters,.row { display: flex; align-items: center }
+nav,.nav-links,.book,.actions,.profile h1 a,.filters,.row { display: flex; align-items: center }
 nav {
   justify-content: space-between;
   height: 58px;
@@ -68,7 +68,6 @@ nav .book {
 nav .book svg { width: 16px; height: 16px; stroke-width: 2.2 }
 nav .book:hover { background: #383838; color: white; transform: none; box-shadow: none }
 nav a:focus-visible { outline-color: white }
-.reel span { display: grid; place-items: center; width: 18px; height: 18px; font-size: 10px; border: 1px solid; border-radius: 50% }
 #top {
   --max: 1344px;
   --gap: clamp(24px, 4vw, 64px);
@@ -130,9 +129,6 @@ p { color: var(--copy); max-width: 560px; line-height: 1.65; text-wrap: pretty; 
 .ico { display: grid; place-items: center; width: 18px; height: 26px }
 .ico svg { width: 1.06em; height: 1.06em }
 .ico[aria-label="X"] svg { fill: currentColor; stroke: none }
-.work-title { display: flex; align-items: center; gap: 18px }
-.reel { gap: 6px; color: var(--copy); font-size: 14px }
-.reel:hover { color: var(--ink) }
 .clients h2 { margin-bottom: 22px }
 .client-grid {
   display: grid;
@@ -185,33 +181,20 @@ p { color: var(--copy); max-width: 560px; line-height: 1.65; text-wrap: pretty; 
 .row { justify-content: space-between }
 .heading { margin-bottom: 22px; flex-wrap: wrap; gap: 14px }
 .filters { gap: 17px }
-.filters button,.more { font-size: 14px; color: var(--gray) }
-.filters button[aria-pressed=true],.filters button:hover,.more:hover,.profile a:hover { color: var(--ink) }
+.filters button { font-size: 14px; color: var(--gray) }
+.filters button[aria-pressed=true],.filters button:hover,.profile a:hover { color: var(--ink) }
 .filters button[aria-pressed=true] { text-decoration: underline; text-underline-offset: 6px }
 .grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 32px 22px }
-.play { display: grid; place-items: center; border-radius: 50% }
-.more { display: block; margin: 26px auto 0; padding: 9px 16px; border-radius: 30px; border: 1px solid var(--rule) }
 .mono,.date { font-size: 13px; font-weight: 440; letter-spacing: -.015em; color: var(--copy) }
 .source { position: absolute; display: flex; align-items: center; gap: 5px; background: #121214ab; color: white; border: 1px solid #fff4; backdrop-filter: blur(10px); border-radius: 5px; font-size: 10px; padding: 4px 8px }
 .poster { position: relative; display: block; background: var(--rule); border-radius: 10px; overflow: hidden }
 .poster img,.media img { width: 100%; height: auto; aspect-ratio: 16 / 9; transition: transform .45s }
 .card:hover img { transform: scale(1.04) }
-.play,.source { bottom: 13px; left: 13px }
-.play { position: absolute; background: #14141580; backdrop-filter: blur(12px); border: 1px solid #fffa; width: 36px; height: 36px; color: white; font-size: 16px }
-.card:hover .play { background: #111 }
+.source { bottom: 13px; left: 13px }
 .source { font-size: 12px }
 .title,.credit { display: block }
 .title { margin-top: 13px; font-size: 18px; font-weight: 570; letter-spacing: -.04em }
 .credit { margin-top: 2px; color: var(--gray); font-size: 14px }
-body:has(dialog[open]) { overflow: hidden }
-dialog { border: 0; padding: 0 24px 24px; border-radius: 15px; width: min(840px,94%,120vh); max-height: 95dvh }
-dialog::backdrop { background: #101117bf; backdrop-filter: blur(6px) }
-.close { font-size: 28px; width: 44px; height: 52px; margin-right: -12px }
-video { width: 100%; aspect-ratio: 16/9; border-radius: 8px; background: black; object-fit: contain }
-dialog h2 { margin: 20px 0 8px; font-size: 25px }
-dialog p { color: var(--copy); font-size: 15px }
-.controls { margin-top: 22px; gap: 22px; font-size: 14px }
-.controls .book { margin-left: auto }
 .project { padding-block: 130px 54px }
 .project h1 { margin: 30px 0 18px; font-size: clamp(40px,5vw,68px) }
 .story { display: grid; grid-template-columns: 1fr; gap: 32px; margin: 40px 0; align-items: center }
@@ -265,7 +248,6 @@ footer .row > span:first-child { margin-right: auto }
   .client-grid { grid-template-columns: repeat(2,1fr) }
   .client-grid li,.client-grid li:nth-child(-n+4) { grid-column: auto }
   .profile { padding-block: 112px 46px; gap: 30px }
-  .work-title { width: 100%; justify-content: space-between }
 
   header { top: 9px; width: calc(100% - 20px) }
   nav { height: 50px; padding: 0 6px 0 14px; border-radius: 15px }
@@ -283,17 +265,13 @@ footer .row > span:first-child { margin-right: auto }
   .rows img { align-self: start }
   .date { grid-column: 2; grid-row: 2; font-size: 12px }
   footer .row > span:first-child { width: 100% }
-  dialog { padding: 0 14px 18px }
-  .controls { gap: 12px; font-size: 13px }
-  .controls .book { gap: 4px; padding-inline: 10px }
 }
 @media (max-width: 365px) {
   .results div:nth-child(n+3) dt { min-height: 5.6em }
   .nav-links { gap: 10px }
   nav { padding-left: 10px }
-  nav .book svg,.controls .book svg { display: none }
+  nav .book svg { display: none }
   .filters button { font-size: 13px }
-  .controls { gap: 8px; font-size: 12px }
 }
 @media (prefers-reduced-motion:no-preference) { html { scroll-behavior: smooth } }
 @media (prefers-reduced-motion:reduce) { * { transition: none !important } }
