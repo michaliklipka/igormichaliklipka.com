@@ -321,12 +321,12 @@ p { color: var(--copy); max-width: 560px; line-height: 1.65; text-wrap: pretty; 
 .profile a:hover { color: var(--ink) }
 .grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px 22px }
 .date { font-size: 13px; font-weight: 440; letter-spacing: -.015em; color: var(--copy) }
-.source { position: absolute; display: flex; align-items: center; gap: 5px; background: #121214ab; color: white; border: 1px solid #fff4; backdrop-filter: blur(10px); border-radius: 5px; font-size: 10px; padding: 4px 8px }
+.source { position: absolute; display: flex; align-items: center; gap: 5px; background: #121214ab; color: white; border: 1px solid #fff4; backdrop-filter: blur(10px); border-radius: 5px; font-size: 12px; padding: 4px 8px }
 .poster { position: relative; display: block; background: var(--rule); border-radius: 10px; overflow: hidden }
 .poster img { width: 100%; height: auto; aspect-ratio: 16 / 9; transition: transform .45s }
 .card:hover img { transform: scale(1.04) }
 .source { bottom: 13px; left: 13px }
-.source { font-size: 12px }
+.source.youtube { font-size: 13px; padding: 6px 10px; gap: 6px; border-radius: 6px }
 .title,.credit { display: block }
 .title { margin-top: 13px; font-size: 18px; font-weight: 570; letter-spacing: -.04em }
 .credit { margin-top: 2px; color: var(--gray); font-size: 14px }
