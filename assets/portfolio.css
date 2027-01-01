@@ -33,7 +33,7 @@ header {
 }
 header.floating { position: fixed; width: min(92%,560px) }
 header.at-contact:not(:has(:focus-visible)) { opacity: 0; pointer-events: none; transform: translateY(-100%) }
-nav,.nav-links,.profile h1 a,.filters,.row { display: flex; align-items: center }
+nav,.nav-links,.profile h1 a,.row { display: flex; align-items: center }
 nav {
   position: relative;
   height: 88px;
@@ -316,13 +316,9 @@ p { color: var(--copy); max-width: 560px; line-height: 1.65; text-wrap: pretty; 
   letter-spacing: -.055em;
   text-wrap: balance;
 }
-.clients h2,.heading,#experience h2 { margin-bottom: var(--heading-gap) }
+.clients h2,#projects h2,#experience h2 { margin-bottom: var(--heading-gap) }
 #experience h2 { max-width: 24ch }
-.heading { align-items: baseline; flex-wrap: wrap; gap: 20px }
-.filters { gap: 17px }
-.filters button { font-size: 14px; color: var(--gray) }
-.filters button[aria-pressed=true],.filters button:hover,.profile a:hover { color: var(--ink) }
-.filters button[aria-pressed=true] { text-decoration: underline; text-underline-offset: 6px }
+.profile a:hover { color: var(--ink) }
 .grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px 22px }
 .date { font-size: 13px; font-weight: 440; letter-spacing: -.015em; color: var(--copy) }
 .source { position: absolute; display: flex; align-items: center; gap: 5px; background: #121214ab; color: white; border: 1px solid #fff4; backdrop-filter: blur(10px); border-radius: 5px; font-size: 10px; padding: 4px 8px }
@@ -452,8 +448,6 @@ footer .row > span:first-child { margin-right: auto }
   .profile h1 a { width: 100% }
   .profile h1 a::before { display: none }
   .grid { grid-template-columns: 1fr }
-  .filters { width: 100%; justify-content: space-between; gap: 0 }
-  .filters button { padding-block: 6px }
   .section { scroll-margin-top: 0; padding-block: 84px 48px }
   .section-label { gap: 10px; font-size: 13px }
   .rows li { grid-template-columns: 32px 1fr; gap: 4px 14px }
@@ -464,7 +458,6 @@ footer .row > span:first-child { margin-right: auto }
 @media (max-width: 365px) {
   .nav-links,.floating .nav-links { gap: 10px }
   nav .book svg { display: none }
-  .filters button { font-size: 13px }
 }
 @media (prefers-reduced-motion:no-preference) { html { scroll-behavior: smooth } }
 @media (prefers-reduced-motion:reduce) { * { transition: none !important } }

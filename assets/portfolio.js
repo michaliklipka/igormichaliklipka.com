@@ -46,20 +46,6 @@ if (clock) {
   setInterval(tick, 1000);
 }
 
-const filters = document.querySelector('.filters');
-if (filters) {
-  const cards = [...document.querySelectorAll('.card')];
-  const buttons = filters.querySelectorAll('button');
-  buttons.forEach(button => button.addEventListener('click', () => {
-    const category = button.textContent;
-    cards.forEach(card => {
-      card.hidden = category !== 'All' && !card.dataset.categories.split(' ').includes(category);
-    });
-    buttons.forEach(item => item.setAttribute('aria-pressed', item === button));
-  }));
-  filters.hidden = false;
-}
-
 const vslLink = document.querySelector('[aria-controls="vsl-player"]');
 const player = document.getElementById('vsl-player');
 if (vslLink && player?.showModal) {
