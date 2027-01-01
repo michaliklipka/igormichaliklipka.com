@@ -41,7 +41,7 @@ header {
 }
 header.floating { position: fixed; width: min(92%,560px) }
 header.at-contact:not(:has(:focus-visible)) { opacity: 0; pointer-events: none; transform: translateY(-100%) }
-nav,.nav-links,.actions,.profile h1 a,.filters,.row { display: flex; align-items: center }
+nav,.nav-links,.profile h1 a,.filters,.row { display: flex; align-items: center }
 nav {
   position: relative;
   height: 88px;
@@ -70,7 +70,7 @@ nav {
 .floating .nav-links { gap: 22px; color: #c2c2c7; font-size: 14px }
 .nav-links a { padding-block: 10px }
 .floating .nav-links a:hover { color: white }
-.book,.whatsapp {
+.book {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -86,9 +86,8 @@ nav {
   font-weight: 540;
   letter-spacing: -.025em;
 }
-.book:hover,.whatsapp:hover { background: #383838; color: white }
-.whatsapp { background: var(--paper); border-color: color-mix(in srgb, var(--ink) 20%, transparent); color: var(--ink) }
-.book svg,.whatsapp svg { width: 16px; height: 16px; stroke-width: 2.2 }
+.book:hover { background: #383838; color: white }
+.book svg { width: 16px; height: 16px; stroke-width: 2.2 }
 nav .book {
   margin-left: auto;
   height: 42px;
@@ -365,9 +364,60 @@ body:has(#vsl-player[open]) { overflow: hidden }
 .role { display: block; color: var(--copy); font-weight: 400; font-size: 14px; margin-top: 3px }
 .date { grid-column: 3; grid-row: 1; text-transform: capitalize; font-variant-numeric: tabular-nums }
 .win { font-size: 12px; color: var(--copy); margin-left: 12px }
-.contact h2,.contact p { text-align: center }
-.contact p { margin: 16px auto 30px; text-wrap: balance }
-.actions { justify-content: center; flex-wrap: wrap; gap: 14px }
+#contact { scroll-margin-top: 0; isolation: isolate }
+.contact h2 { text-align: center; margin-bottom: var(--heading-gap) }
+.contact::after {
+  content: "";
+  position: absolute;
+  inset: 9% 0 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 50% 56%, var(--copy), transparent 71%);
+  mask: radial-gradient(circle, black 1.3px, transparent 1.6px) 0 0 / 8px 8px;
+  opacity: .44;
+  pointer-events: none;
+}
+/* Keep Google's time picker in view, with room for its taller guest details dialog. */
+.scheduler {
+  width: min(100%, 886px);
+  margin: 0 auto;
+  container-type: inline-size;
+  border-radius: 18px;
+  overflow: clip;
+  border: 1px solid color-mix(in srgb, var(--ink) 13%, transparent);
+  background: #fff;
+  box-shadow: 0 22px 65px #0002, 0 0 0 6px #8881;
+}
+.booking-window {
+  --intro: 228px;
+  --picker: 554px;
+  --form: 884px;
+  height: var(--picker);
+  overflow: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+.booking-window.is-active { overflow-y: auto }
+.booking-contents { height: var(--form); overflow: clip }
+.booking-window iframe {
+  display: block;
+  width: 100%;
+  height: calc(var(--intro) * 2 + var(--form));
+  transform: translateY(calc(-1 * var(--intro)));
+  border: 0;
+  color-scheme: light;
+  background: white;
+}
+:root[data-theme=dark] .scheduler { background: #121212; box-shadow: 0 24px 80px #0009, 0 0 0 5px #ffffff08 }
+:root[data-theme=dark] .scheduler iframe { filter: invert(1) grayscale(1) contrast(.86) }
+@container (width < 600px) {
+  .booking-window { --intro: 370px; --picker: 1000px; --form: 1000px }
+}
+@container (width < 360px) {
+  .booking-window { --picker: 1024px; --form: 1024px }
+}
+@media (max-width: 760px) {
+  .scheduler { width: calc(100% + 24px); margin-inline: -12px; border-radius: 14px }
+}
 footer .row { border-top: 1px solid var(--rule); padding: 24px 0; gap: 18px; color: var(--copy); font-size: 13px; flex-wrap: wrap }
 footer .row > span:first-child { margin-right: auto }
 @media (min-width: 901px) and (max-width: 1180px) {
@@ -408,8 +458,7 @@ footer .row > span:first-child { margin-right: auto }
   .floating nav { height: 50px; padding: 0 6px 0 14px; transform: translateY(9px) }
   .nav-links,.floating .nav-links { font-size: 12px; gap: 13px }
   nav .book,.floating nav .book { padding-inline: 10px; height: 34px; gap: 5px; font-size: 12px }
-  .intro-copy .book,.actions a { height: 44px; padding-inline: 14px; gap: 6px; border-radius: 10px; font-size: 14px }
-  .actions { gap: 10px }
+  .intro-copy .book { height: 44px; padding-inline: 14px; gap: 6px; border-radius: 10px; font-size: 14px }
   .profile h1 { gap: 8px }
   .profile h1 a { width: 100% }
   .profile h1 a::before { display: none }

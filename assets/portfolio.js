@@ -10,7 +10,20 @@ if (contact) {
   const observer = new IntersectionObserver(([entry]) => {
     header.classList.toggle('at-contact', entry.isIntersecting);
   });
-  observer.observe(contact.querySelector('.book'));
+  observer.observe(contact.querySelector('.scheduler'));
+
+  const booking = contact.querySelector('.booking-window');
+  const schedule = booking.querySelector('iframe');
+  // Google opens the guest form inside its own document.
+  window.addEventListener('blur', () => {
+    requestAnimationFrame(() => {
+      if (document.activeElement === schedule) booking.classList.add('is-active');
+    });
+  });
+  window.addEventListener('focus', () => {
+    booking.classList.remove('is-active');
+    booking.scrollTop = 0;
+  });
 }
 
 const root = document.documentElement;
