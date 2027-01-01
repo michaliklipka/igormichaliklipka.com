@@ -41,7 +41,7 @@ header {
 }
 header.floating { position: fixed; width: min(92%,560px) }
 header.at-contact:not(:has(:focus-visible)) { opacity: 0; pointer-events: none; transform: translateY(-100%) }
-nav,.nav-links,.book,.actions,.profile h1 a,.filters,.row { display: flex; align-items: center }
+nav,.nav-links,.actions,.profile h1 a,.filters,.row { display: flex; align-items: center }
 nav {
   position: relative;
   height: 88px;
@@ -70,25 +70,38 @@ nav {
 .floating .nav-links { gap: 22px; color: #c2c2c7; font-size: 14px }
 .nav-links a { padding-block: 10px }
 .floating .nav-links a:hover { color: white }
-.book { height: 41px; border-radius: 30px; white-space: nowrap }
-.book { display: inline-flex; align-items: center; padding-inline: 19px; gap: 8px; background: #f7f7f5; color: #111; font-weight: 600; font-size: 13px; box-shadow: 0 0 26px #fff3, 0 4px 16px #0005 }
-.book:hover { background: white; color: black; transform: translateY(-2px); box-shadow: 0 0 25px #fff5 }
-nav .book { margin-left: auto }
-:is(nav, .intro-copy) .book {
-  height: 42px;
-  padding-inline: 17px;
-  font-size: 14.5px;
-  transition: height .28s, padding .28s, font-size .28s, background-color .18s;
+.book,.whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  height: 64px;
+  padding-inline: 26px;
+  gap: 12px;
   border: 1px solid #ffffff1a;
-  border-radius: 9px;
+  border-radius: 16px;
   background: #2b2b2b;
   color: #eee;
+  font-size: 20px;
+  font-weight: 540;
+  letter-spacing: -.035em;
+}
+.book:hover,.whatsapp:hover { background: #383838; color: white }
+.whatsapp { background: var(--paper); border-color: color-mix(in srgb, var(--ink) 20%, transparent); color: var(--ink) }
+.intro-copy .book svg,.actions svg { width: 24px; height: 24px; fill: currentColor; stroke: none }
+nav .book {
+  margin-left: auto;
+  height: 42px;
+  padding-inline: 17px;
+  gap: 8px;
+  border-radius: 9px;
+  font-size: 14.5px;
   font-weight: 530;
-  box-shadow: none;
+  letter-spacing: inherit;
+  transition: height .28s, padding .28s, font-size .28s, background-color .18s;
 }
 .floating nav .book { height: 36px; padding-inline: 13px; font-size: 13px }
-:is(nav, .intro-copy) .book svg { width: 16px; height: 16px; stroke-width: 2.2 }
-:is(nav, .intro-copy) .book:hover { background: #383838; color: white; transform: none; box-shadow: none }
+nav .book svg { width: 16px; height: 16px; stroke-width: 2.2 }
 .floating nav a:focus-visible { outline-color: white }
 #top {
   --max: 1344px;
@@ -269,12 +282,13 @@ p { color: var(--copy); max-width: 560px; line-height: 1.65; text-wrap: pretty; 
 .rows li { display: grid; grid-template-columns: 35px 1fr auto; gap: 14px; padding: 16px 0; align-items: center; border-bottom: 1px solid var(--rule) }
 .rows img { grid-row: 1 }
 .company { grid-column: 2; grid-row: 1; font-weight: 530 }
-.company a:hover,footer a:hover,.actions > a + a:hover { text-decoration: underline; text-underline-offset: 4px }
+.company a:hover,footer a:hover { text-decoration: underline; text-underline-offset: 4px }
 .role { display: block; color: var(--copy); font-weight: 400; font-size: 14px; margin-top: 3px }
 .date { grid-column: 3; grid-row: 1; text-transform: capitalize; font-variant-numeric: tabular-nums }
 .win { font-size: 12px; color: var(--copy); margin-left: 12px }
-.contact p { margin: 16px 0 26px }
-.actions { justify-content: flex-start; gap: 22px; font-size: 14px }
+.contact h2,.contact p { text-align: center }
+.contact p { margin: 16px auto 30px; text-wrap: balance }
+.actions { justify-content: center; flex-wrap: wrap; gap: 14px }
 footer .row { border-top: 1px solid var(--rule); padding: 24px 0; gap: 18px; color: var(--copy); font-size: 13px; flex-wrap: wrap }
 footer .row > span:first-child { margin-right: auto }
 .project h1 { letter-spacing: -.06em; line-height: 1.1 }
@@ -315,8 +329,10 @@ footer .row > span:first-child { margin-right: auto }
   nav { height: 70px; border-radius: 15px }
   .floating nav { height: 50px; padding: 0 6px 0 14px; transform: translateY(9px) }
   .nav-links,.floating .nav-links { font-size: 12px; gap: 13px }
-  :is(nav, .intro-copy) .book,.floating nav .book { padding-inline: 10px; height: 34px; gap: 5px; font-size: 12px }
-  .book { padding-inline: 14px; font-size: 12px }
+  nav .book,.floating nav .book { padding-inline: 10px; height: 34px; gap: 5px; font-size: 12px }
+  .intro-copy .book,.actions a { height: 52px; padding-inline: 16px; gap: 8px; border-radius: 13px; font-size: 16px }
+  .intro-copy .book svg,.actions svg { width: 20px; height: 20px }
+  .actions { gap: 10px }
   .profile h1 { gap: 8px }
   .profile h1 a { width: 100% }
   .profile h1 a::before { display: none }
@@ -333,7 +349,8 @@ footer .row > span:first-child { margin-right: auto }
 @media (max-width: 365px) {
   .results div:nth-child(n+3) dt { min-height: 5.6em }
   .nav-links,.floating .nav-links { gap: 10px }
-  :is(nav, .intro-copy) .book svg { display: none }
+  nav .book svg { display: none }
+  .actions a { width: 100%; max-width: 240px }
   .filters button { font-size: 13px }
 }
 @media (prefers-reduced-motion:no-preference) { html { scroll-behavior: smooth } }
