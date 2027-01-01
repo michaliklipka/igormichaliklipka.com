@@ -1,23 +1,32 @@
-// Each column is a sequence of frames from one of the featured edits.
+// Keep all four projects represented in the first three strips on mobile.
 const film = document.querySelector('.film');
 const strips = [
-  ['investor', [.55,.41,.27,.25,.25,.21]],
-  ['rena', [.24,.5,.21,.17,.77,.78]],
-  ['prosperity', [.5,.55,.72,.77,.76,.76]],
-  ['abud', [.11,.43,.48,.65,.56,.25]],
-  ['orbit', [.05,.06,.5,.94,.94,.5]]
+  ['whop-store', 'dg-ai-conscious', 'revive-aisle', 'revive-cars', 'tne-abud', 'dg-earth', 'revive-phone'],
+  ['revive-planet', 'whop-logo', 'tne-rena', 'dg-host', 'revive-look', 'tne-logo', 'revive-flight'],
+  ['revive-cubicles', 'tne-louisa', 'revive-buy', 'revive-mark', 'dg-julian', 'whop-shirt', 'revive-night'],
+  ['dg-mountain', 'revive-eye', 'dg-robert-pape', 'tne-guest', 'whop-fintech', 'tne-studio', 'revive-cash'],
+  ['whop-build', 'dg-el-nino', 'revive-mirror', 'tne-interview', 'revive-sport', 'dg-title', 'tne-vial']
 ];
+// Frame the guests on the left of the original episode artwork.
+const portraits = { 'dg-ai-conscious': 248, 'dg-el-nino': 242, 'dg-robert-pape': 362 };
 const motion = matchMedia('(prefers-reduced-motion: no-preference) and (hover: hover)');
-strips.forEach(([name, positions], i) => {
+strips.forEach((frames, i) => {
   const strip = document.createElement('div');
-  strip.style.setProperty('--shift', [-25,-52,-12,-68,-35][i] + 'cqw');
-  for (let frame = 0; frame < 8; frame++) {
-    const index = (frame + [1,5,1,1,4][i]) % positions.length;
+  strip.style.setProperty('--shift', [0,-27,-12,-57,0][i] + 'cqw');
+  for (const name of frames) {
+    const frame = document.createElement('span');
     const still = new Image();
-    still.src = 'assets/frames/' + name + index + '.jpg';
     still.alt = '';
-    still.style.objectPosition = positions[index] * 100 + '% center';
-    strip.append(still);
+    still.decoding = 'async';
+    const zoom = portraits[name];
+    if (zoom) {
+      still.className = 'portrait';
+      still.style.width = zoom + '%';
+    }
+    if (name === 'revive-mark' || name === 'whop-logo') still.className = 'film-logo';
+    still.src = (zoom ? 'assets/' : 'assets/frames/') + name + '.jpg';
+    frame.append(still);
+    strip.append(frame);
   }
   film.append(strip);
 });
