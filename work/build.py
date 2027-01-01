@@ -19,7 +19,7 @@ PROJECTS = [
 ]
 
 PAGE = """<!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -29,23 +29,24 @@ PAGE = """<!doctype html>
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <script>
     try {{
-      if (localStorage.getItem('igor-portfolio-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      if (localStorage.getItem('igor-portfolio-theme') === 'light') document.documentElement.dataset.theme = 'light';
     }} catch {{}}
   </script>
   <link rel="stylesheet" href="../../assets/portfolio.css">
 </head>
 <body>
   <header>
-    <div class="wrap row">
-      <a class="brand" href="../../" aria-label="Igor Michalik-Lipka, home">IGOR</a>
-      <nav aria-label="Main">
-        <a href="../../#work">Selected work</a>
-        <a class="link" href="https://calendar.app.google/EAikFuzrUSNGPF1B8" target="_blank" rel="noopener">Book a call <span class="arrow" aria-hidden="true">↗</span></a>
-      </nav>
-    </div>
+    <nav aria-label="Main">
+      <div class="pill">
+        <a class="brand" href="../../index.html#top">IGOR</a>
+        <a href="../../index.html#work">Work</a>
+        <a href="../../index.html#experience">Experience</a>
+      </div>
+      <a class="book" href="https://calendar.app.google/EAikFuzrUSNGPF1B8" target="_blank" rel="noopener">Book a call <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    </nav>
   </header>
   <main class="wrap project">
-    <a class="link" href="../../#work"><span class="arrow" aria-hidden="true">←</span> Selected Work</a>
+    <a class="link" href="../../index.html#work"><span class="arrow" aria-hidden="true">←</span> Selected Work</a>
     <h1>{title}</h1>
     <p class="mono">Decoded Genius &nbsp; / &nbsp; VFX &nbsp; / &nbsp; {views} views</p>
     <div class="story">
@@ -62,7 +63,7 @@ PAGE = """<!doctype html>
     </div>
     <div class="row next">
       <span class="mono">Next project</span>
-      <a href="../{next_slug}/">{next_title} <span class="arrow" aria-hidden="true">→</span></a>
+      <a href="../{next_slug}/index.html">{next_title} <span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </main>
   <footer>

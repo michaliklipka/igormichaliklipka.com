@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,217 +15,189 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script>
     try {
-      if (localStorage.getItem('igor-portfolio-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      if (localStorage.getItem('igor-portfolio-theme') === 'light') document.documentElement.dataset.theme = 'light';
     } catch {}
   </script>
   <link rel="stylesheet" href="assets/portfolio.css">
 </head>
 <body id="top">
+
   <header>
-    <div class="wrap row">
-      <a class="brand" href="#top" aria-label="Igor Michalik-Lipka, home">IGOR</a>
-      <nav aria-label="Main">
+    <nav aria-label="Main">
+      <div class="pill">
+        <a class="brand" href="#top" aria-label="Igor, home">IGOR</a>
         <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a class="link" href="https://calendar.app.google/EAikFuzrUSNGPF1B8" target="_blank" rel="noopener">Book a call</a>
-      </nav>
-    </div>
+        <a href="#experience">Experience</a>
+      </div>
+      <a class="book" href="https://calendar.app.google/EAikFuzrUSNGPF1B8" target="_blank" rel="noopener">Book a call <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    </nav>
   </header>
   <main>
-    <section class="hero" aria-labelledby="headline">
-      <div class="guides" aria-hidden="true">
-        <span>35mm · f/1.8</span><span>24p · 180°</span>
-        <span>ISO 200 · 5600K</span><span>Warsaw · PL</span>
+    <section class="intro">
+      <div class="film" aria-hidden="true"></div>
+      <div class="identity">
+        <h1 aria-label="Igor Michalik-Lipka">MICHALIK-LIPKA</h1>
+        <div class="sub">Video editing &amp; visual effects <button type="button" class="reel" hidden><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 4a1 1 0 0 1 1.5-.85l14 8a1 1 0 0 1 0 1.7l-14 8A1 1 0 0 1 6 20z"/></svg></span>Watch reel</button></div>
       </div>
-      <div class="bio">
-        <h1 id="headline">I'm Igor. I edit videos<br> people want to finish.</h1>
-        <p>My work on podcasts, product launches and ads has earned over 300 million views.</p>
-        <div class="actions">
-          <a class="link primary" href="https://calendar.app.google/EAikFuzrUSNGPF1B8" target="_blank" rel="noopener">Book a call <span aria-hidden="true">→</span></a>
-          <a class="link" href="#work">See my work</a>
+      <a class="scroll" href="#work">Scroll</a>
+    </section>
+    <section class="wrap profile" id="work">
+      <h2>Hi, I’m Igor Michalik-Lipka <a href="https://x.com/michaliklipka" target="_blank" rel="noopener"><img src="assets/igor.jpg" width="27" height="27" alt="">@michaliklipka ↗</a></h2>
+      <p>I lead post-production for The Neuro Experience and make visual effects for Decoded Genius. Videos I’ve worked on have reached <strong>300M+ views.</strong></p>
+      <div class="location">Warsaw, Poland · <time id="clock"></time> · <a href="https://wa.me/48453300732" target="_blank" rel="noopener">WhatsApp ↗</a></div>
+    </section>
+    <section class="wrap section">
+      <div class="heading row">
+        <h2>Selected work</h2>
+        <div class="filters" role="group" aria-label="Filter projects" hidden>
+          <button aria-pressed="true">All</button>
+          <button aria-pressed="false">Podcasts</button>
+          <button aria-pressed="false">VFX</button>
+          <button aria-pressed="false">Ads</button>
+          <button aria-pressed="false">Product</button>
         </div>
       </div>
-      <div class="reel" role="group" aria-label="Video excerpts">
-          <button type="button" class="clip clip-0" data-id="orbit" aria-label="Preview Moon to Mars for Decoded Genius">
-            <span class="shot">
-              <img src="assets/reel/orbit.jpg" width="560" height="316" alt="">
-              <video muted playsinline loop preload="none" aria-hidden="true"></video>
-            </span>
-            <span class="byline"><img src="assets/logos/decoded.png" alt="" width="28" height="28"><span><strong>Moon to Mars</strong><small>Decoded Genius</small></span></span>
-          </button>
-          <button type="button" class="clip clip-1" data-id="investor" aria-label="Preview Invest Like a Billionaire for Vincere Portfolios">
-            <span class="shot">
-              <img src="assets/reel/investor.jpg" width="560" height="316" alt="">
-              <video muted playsinline loop preload="none" aria-hidden="true"></video>
-            </span>
-            <span class="byline"><img src="assets/logos/vincere.png" alt="" width="28" height="28"><span><strong>Invest Like a Billionaire</strong><small>Vincere Portfolios</small></span></span>
-          </button>
-          <button type="button" class="clip clip-2" data-id="rena" aria-label="Preview Dr. Rena Malik for The Neuro Experience">
-            <span class="shot">
-              <img src="assets/reel/rena.jpg" width="560" height="316" alt="">
-              <video muted playsinline loop preload="none" aria-hidden="true"></video>
-            </span>
-            <span class="byline"><img src="assets/logos/tne.png" alt="" width="28" height="28"><span><strong>Dr. Rena Malik</strong><small>The Neuro Experience</small></span></span>
-          </button>
-          <button type="button" class="clip clip-3" data-id="syren" aria-label="Preview Introducing Syren for Synthesia">
-            <span class="shot">
-              <img src="assets/reel/syren.jpg" width="560" height="316" alt="">
-              <video muted playsinline loop preload="none" aria-hidden="true"></video>
-            </span>
-            <span class="byline"><img src="assets/logos/synthesia.png" alt="" width="28" height="28"><span><strong>Introducing Syren</strong><small>Synthesia</small></span></span>
-          </button>
-          <button type="button" class="clip clip-4" data-id="prosperity" aria-label="Preview The trading desk for Prosperity Partners">
-            <span class="shot">
-              <img src="assets/reel/prosperity.jpg" width="560" height="316" alt="">
-              <video muted playsinline loop preload="none" aria-hidden="true"></video>
-            </span>
-            <span class="byline"><img src="assets/logos/prosperity-partners.png" alt="" width="28" height="28"><span><strong>The trading desk</strong><small>Prosperity Partners</small></span></span>
-          </button>
-          <button type="button" class="clip clip-5" data-id="abud" aria-label="Preview Dr. Abud Bakri for The Neuro Experience">
-            <span class="shot">
-              <img src="assets/reel/abud.jpg" width="560" height="316" alt="">
-              <video muted playsinline loop preload="none" aria-hidden="true"></video>
-            </span>
-            <span class="byline"><img src="assets/logos/tne.png" alt="" width="28" height="28"><span><strong>Dr. Abud Bakri</strong><small>The Neuro Experience</small></span></span>
-          </button>
-          <button type="button" class="clip clip-6" data-id="market" aria-label="Preview Market cycles for Vincere Portfolios">
-            <span class="shot">
-              <img src="assets/reel/market.jpg" width="560" height="316" alt="">
-              <video muted playsinline loop preload="none" aria-hidden="true"></video>
-            </span>
-            <span class="byline"><img src="assets/logos/vincere.png" alt="" width="28" height="28"><span><strong>Market cycles</strong><small>Vincere Portfolios</small></span></span>
-          </button>
-      </div>
-    </section>
-    <section class="clients" aria-labelledby="clients-title">
-      <h2 class="mono" id="clients-title">I’ve worked with</h2>
-      <ul class="logos">
-        <li><img class="synth" src="assets/marks/synthesia.png" alt=""><span>Synthesia</span></li>
-        <li><img src="assets/marks/revive.png" alt=""><span>Revive</span></li>
-        <li><img class="wide" src="assets/marks/decoded-genius.png" alt=""><span>Decoded Genius</span></li>
-        <li><img class="wide" src="assets/marks/the-neuro-experience.png" alt=""><span>The Neuro Experience</span></li>
-        <li><img src="assets/marks/vincere-portfolios.png" alt=""><span>Vincere Portfolios</span></li>
-        <li><img src="assets/marks/prosperity-partners.png" alt=""><span>Prosperity Partners</span></li>
-      </ul>
-    </section>
+        <div class="grid">
+          <a class="card clip" data-category="Podcasts" data-description="I blended operating room footage into the studio shot to open this trailer for The Neuro Experience." href="assets/reel/rena.mp4" aria-label="Play Dr. Rena Malik for The Neuro Experience">
+            <span class="poster"><img src="assets/reel/rena.jpg" width="560" height="316" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 4a1 1 0 0 1 1.5-.85l14 8a1 1 0 0 1 0 1.7l-14 8A1 1 0 0 1 6 20z"/></svg></span></span>
+            <span class="title">Dr. Rena Malik</span>
+            <span class="credit">The Neuro Experience · Podcast trailer</span>
+          </a>
+          <a class="card clip" data-category="Product" data-description="I edited the launch video for Syren and built a title reveal around the product name." href="assets/reel/syren.mp4" aria-label="Play Introducing Syren for Synthesia">
+            <span class="poster"><img src="assets/reel/syren.jpg" width="560" height="316" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 4a1 1 0 0 1 1.5-.85l14 8a1 1 0 0 1 0 1.7l-14 8A1 1 0 0 1 6 20z"/></svg></span></span>
+            <span class="title">Introducing Syren</span>
+            <span class="credit">Synthesia · Product launch</span>
+          </a>
+          <a class="card clip" data-category="Ads" data-description="I paired the voiceover with a cut from the office to Wall Street and timed the captions to the speaker." href="assets/reel/investor.mp4" aria-label="Play Invest Like a Billionaire for Vincere Portfolios">
+            <span class="poster"><img src="assets/reel/investor.jpg" width="560" height="316" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 4a1 1 0 0 1 1.5-.85l14 8a1 1 0 0 1 0 1.7l-14 8A1 1 0 0 1 6 20z"/></svg></span></span>
+            <span class="title">Invest Like a Billionaire</span>
+            <span class="credit">Vincere Portfolios · Paid social</span>
+          </a>
+          <a class="card clip" data-category="VFX" data-description="As Tim Draper talks about space travel, the Moon and Mars take shape on the studio wall." href="assets/reel/orbit.mp4" aria-label="Play Moon to Mars for Decoded Genius">
+            <span class="poster"><img src="assets/reel/orbit.jpg" width="560" height="316" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 4a1 1 0 0 1 1.5-.85l14 8a1 1 0 0 1 0 1.7l-14 8A1 1 0 0 1 6 20z"/></svg></span></span>
+            <span class="title">Moon to Mars</span>
+            <span class="credit">Decoded Genius · Visual effects</span>
+          </a>
+          <a class="card clip" data-category="Ads" data-description="I cut from cash changing hands to a robot at a laptop to introduce automated trading." href="assets/reel/prosperity.mp4" aria-label="Play The Trading Desk for Prosperity Partners">
+            <span class="poster"><img src="assets/reel/prosperity.jpg" width="560" height="316" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 4a1 1 0 0 1 1.5-.85l14 8a1 1 0 0 1 0 1.7l-14 8A1 1 0 0 1 6 20z"/></svg></span></span>
+            <span class="title">The Trading Desk</span>
+            <span class="credit">Prosperity Partners · Paid social</span>
+          </a>
+          <a class="card clip" data-category="Podcasts" data-description="I cut the interview into a short opening, using animated type and archival clips to introduce the guest." href="assets/reel/abud.mp4" aria-label="Play Dr. Abud Bakri for The Neuro Experience">
+            <span class="poster"><img src="assets/reel/abud.jpg" width="560" height="316" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 4a1 1 0 0 1 1.5-.85l14 8a1 1 0 0 1 0 1.7l-14 8A1 1 0 0 1 6 20z"/></svg></span></span>
+            <span class="title">Dr. Abud Bakri</span>
+            <span class="credit">The Neuro Experience · Podcast trailer</span>
+          </a>
+          <a class="card clip" data-category="Ads" data-description="I animated market curves over a sunrise to show how investing can run in the background." href="assets/reel/market.mp4" aria-label="Play Market Cycles for Vincere Portfolios">
+            <span class="poster"><img src="assets/reel/market.jpg" width="560" height="316" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 4a1 1 0 0 1 1.5-.85l14 8a1 1 0 0 1 0 1.7l-14 8A1 1 0 0 1 6 20z"/></svg></span></span>
+            <span class="title">Market Cycles</span>
+            <span class="credit">Vincere Portfolios · Motion design</span>
+          </a>
+          <a class="card" data-category="VFX" href="work/ai-scientist/index.html">
+            <span class="poster"><img src="assets/dg-ai-conscious.jpg" loading="lazy" alt=""><span class="source">Case study <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></span>
+            <span class="title">After 2030, We’re Done</span>
+            <span class="credit">Decoded Genius · 4.3M views</span>
+          </a>
+          <a class="card" data-category="VFX" href="work/robert-pape/index.html">
+            <span class="poster"><img src="assets/dg-robert-pape.jpg" loading="lazy" alt=""><span class="source">Case study <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></span>
+            <span class="title">Is World War 3 About to Begin?</span>
+            <span class="credit">Decoded Genius · 2M views</span>
+          </a>
+          <a class="card" data-category="VFX" href="https://www.youtube.com/watch?v=m8_dJwQgEgE&amp;t=7s" target="_blank" rel="noopener">
+            <span class="poster"><img src="assets/dg-julian-lozos.jpg" loading="lazy" alt=""><span class="source">YouTube <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></span>
+            <span class="title">Megaquake</span>
+            <span class="credit">Decoded Genius · 1.8M views</span>
+          </a>
+          <a class="card" data-category="VFX" href="https://www.youtube.com/watch?v=QJu1oiOAlzw&amp;t=107s" target="_blank" rel="noopener">
+            <span class="poster"><img src="assets/dg-roman-yampolskiy.jpg" loading="lazy" alt=""><span class="source">YouTube <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></span>
+            <span class="title">We’ll Be Dead in 2 Years</span>
+            <span class="credit">Decoded Genius · 900K views</span>
+          </a>
+          <a class="card" data-category="Podcasts" href="https://www.youtube.com/watch?v=xhN3f2nKhPc&amp;t=2665s" target="_blank" rel="noopener">
+            <span class="poster"><img src="assets/tne-testosterone.jpg" loading="lazy" alt=""><span class="source">YouTube <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></span>
+            <span class="title">Testosterone After 50</span>
+            <span class="credit">The Neuro Experience · 26K views</span>
+          </a>
 
-    <section id="work" class="showcase" aria-label="Editing reel">
-      <div class="tracks" aria-hidden="true">
-        <i>BG_main</i><i>VID_clip_01.mp4</i><i>ADJ_grade</i><i>FX_01</i>
-        <i>TXT_headline</i><i>VO_main</i><i>SFX_01</i><i>ADJ_levels</i><i>AUD_music</i>
-      </div>
-      <div class="wrap stage">
-        <div class="categories" role="group" aria-label="Choose an editing category">
-          <button type="button" data-clip="orbit" aria-pressed="true">Visual effects</button>
-          <button type="button" data-clip="abud" aria-pressed="false">Trailers</button>
-          <button type="button" data-clip="market" aria-pressed="false">Ad creative</button>
-          <button type="button" data-clip="syren" aria-pressed="false">Product videos</button>
-          <button type="button" data-clip="investor" aria-pressed="false">Video editing</button>
         </div>
+        <button class="more" hidden>Show all 12 projects</button>
+
+    </section>
+    <section class="wrap section process">
+      <h2>Inside the edit</h2>
+      <p>As Roman Yampolskiy describes an event horizon, I turn the studio wall into a black hole. Slide across the frame to see the original shot.</p>
         <figure>
-          <button class="feature" type="button" aria-label="Enlarge selected video">
-            <video muted playsinline loop preload="none" poster="assets/reel/orbit.jpg" aria-hidden="true"></video>
-            <span class="tag">Visual effects</span>
-          </button>
+          <div class="compare" style="--split:32%">
+            <img class="final" src="assets/event-horizon.jpg" width="960" height="540" loading="lazy" alt="A glowing black hole above the speakers on Decoded Genius.">
+            <span class="raw" hidden><img src="assets/studio-before.jpg" width="960" height="408" alt="The same studio before compositing, with the lighting rig still visible."></span>
+            <span class="before mono" hidden>Before</span><span class="after mono">After</span>
+            <span class="divider" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m13 12-4 4 4 4m6-8 4 4-4 4"/></svg></span>
+            <input type="range" min="0" max="100" value="32" aria-label="Compare the original shot with the final effects" hidden>
+          </div>
           <figcaption class="row">
-            <span aria-live="polite"><strong>Moon to Mars</strong><small>Decoded Genius</small></span>
-            <button type="button" class="motion" aria-label="Play preview">Play</button>
+            <span>Drag to compare</span>
+            <a href="https://www.youtube.com/watch?v=QJu1oiOAlzw" target="_blank" rel="noopener">Decoded Genius · VFX <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
           </figcaption>
         </figure>
-      </div>
     </section>
-    <section class="wrap block" id="selected" aria-labelledby="work-title">
-      <div class="row heading">
-        <h2 id="work-title">Selected Work</h2>
-        <p>5 videos <span>·</span> 9.1M+ views</p>
-      </div>
-      <!-- Rounded down from public YouTube views, 23 December 2026. -->
-      <div class="work">
-        <a class="card" href="https://www.youtube.com/watch?v=QJu1oiOAlzw&amp;t=107s" target="_blank" rel="noopener">
-          <img src="assets/dg-roman-yampolskiy.jpg" loading="lazy" width="1280" height="720" alt="Roman Yampolskiy">
-          <span class="mono row">Decoded Genius <span class="views">900K views</span></span>
-          <h3>We’ll Be Dead in 2 Years <span class="arrow" aria-hidden="true">↗</span></h3>
-        </a>
-        <a class="card" href="https://www.youtube.com/watch?v=m8_dJwQgEgE&amp;t=7s" target="_blank" rel="noopener">
-          <img src="assets/dg-julian-lozos.jpg" loading="lazy" width="1280" height="720" alt="Julian Lozos">
-          <span class="mono row">Decoded Genius <span class="views">1.8M views</span></span>
-          <h3>Megaquake <span class="arrow" aria-hidden="true">↗</span></h3>
-        </a>
-        <a class="card" href="work/robert-pape/">
-          <img src="assets/dg-robert-pape.jpg" loading="lazy" width="960" height="540" alt="Robert Pape">
-          <span class="mono row">Decoded Genius <span class="views">2M views</span></span>
-          <h3>Is World War 3 About to Begin? <span class="arrow" aria-hidden="true">→</span></h3>
-        </a>
-        <a class="card" href="work/ai-scientist/">
-          <img src="assets/dg-ai-conscious.jpg" loading="lazy" width="960" height="540" alt="AI scientist on artificial consciousness">
-          <span class="mono row">Decoded Genius <span class="views">4.3M views</span></span>
-          <h3>After 2030, We’re Done <span class="arrow" aria-hidden="true">→</span></h3>
-        </a>
-        <a class="card" href="https://www.youtube.com/watch?v=xhN3f2nKhPc&amp;t=2665s" target="_blank" rel="noopener">
-          <img src="assets/tne-testosterone.jpg" loading="lazy" width="1280" height="720" alt="The Neuro Experience with Louisa Nicola">
-          <span class="mono row">The Neuro Experience <span class="views">26K views</span></span>
-          <h3>Testosterone After 50 <span class="arrow" aria-hidden="true">↗</span></h3>
-        </a>
-      </div>
-    </section>
-    <section class="wrap about" id="about">
-      <div>
-        <h2>What I edit.</h2>
-        <p>I’m Igor Michalik-Lipka, a video editor and VFX artist based in Warsaw. You work directly with me, from the first cut to the final export.</p>
-      </div>
-      <ol>
-        <li><h3>Podcasts &amp; YouTube</h3><p>I cut full episodes and build trailers around the moments that make you want to hear the rest.</p></li>
-        <li><h3>Product launches</h3><p>I turn screen recordings and demos into a clear walkthrough of what your product does.</p></li>
-        <li><h3>Visual effects</h3><p>I build graphics into the shot, like the planets behind Tim Draper as he talks about space travel.</p></li>
-        <li><h3>Paid ads &amp; short-form</h3><p>I cut different openings from the same footage so you can test which one holds attention.</p></li>
-      </ol>
-    </section>
-    <div class="wrap">
-    <details>
-      <summary>Experience</summary>
+    <section class="wrap section" id="experience">
+      <h2>Experience</h2>
       <ul class="rows">
-        <li><span class="date">DEC 2026 – <span class="now">NOW</span></span><span><span class="role">Video editor</span> · <a href="https://www.synthesia.io/" target="_blank" rel="noopener">Synthesia</a></span></li>
-        <li><span class="date">DEC 2026 – <span class="now">NOW</span></span><span><span class="role">Video editor</span> · <a href="https://prosperitypartners.io/" target="_blank" rel="noopener">Prosperity Partners</a></span></li>
-        <li><span class="date">NOV 2026 – <span class="now">NOW</span></span><span><span class="role">Post-production lead</span> · <a href="https://www.youtube.com/@louisanicola" target="_blank" rel="noopener">The Neuro Experience</a></span></li>
-        <li><span class="date">JUN 2026 – <span class="now">NOW</span></span><span><span class="role">VFX and graphics</span> · <a href="https://www.youtube.com/channel/UCUypvpIwu5S9eLTjUJlnKSA" target="_blank" rel="noopener">Decoded Genius Podcast</a></span></li>
-        <li><span class="date">MAY 2026 – <span class="now">NOW</span></span><span><span class="role">Video editor</span> · <a href="https://www.vincereportfolios.com/" target="_blank" rel="noopener">Vincere Portfolios</a></span></li>
-        <li><span class="date">APR 2025 – APR 2026</span><span><span class="role">CMO</span> · <a href="https://buildmyagent.io/" target="_blank" rel="noopener">BuildMyAgent</a><span class="win">$276K → $1.2M ARR</span></span></li>
-        <li><span class="date">APR 2025 – APR 2026</span><span><span class="role">Head of content</span> · <a href="https://www.youtube.com/@albertolgaard" target="_blank" rel="noopener">Albert Olgaard</a> &amp; <a href="https://www.youtube.com/@ollirasmussen" target="_blank" rel="noopener">Oliver Rasmussen</a></span></li>
-        <li><span class="date">DEC 2022 – MAR 2025</span><span><span class="role">Video editor</span> · <a href="https://www.instagram.com/contenthqmiami" target="_blank" rel="noopener">Short Form Team / Content HQ</a></span></li>
+        <li>
+          <img src="assets/logos/synthesia.png" width="32" height="32" alt=""><span class="date">Dec 2026 – <span class="now">Present</span></span><span class="company"><a href="https://www.synthesia.io/" target="_blank" rel="noopener">Synthesia</a><span class="role">Video editor</span></span></li>
+        <li>
+          <img src="assets/logos/prosperity-partners.png" width="32" height="32" alt=""><span class="date">Dec 2026 – <span class="now">Present</span></span><span class="company"><a href="https://prosperitypartners.io/" target="_blank" rel="noopener">Prosperity Partners</a><span class="role">Video editor</span></span></li>
+        <li>
+          <img src="assets/logos/tne.png" width="32" height="32" alt=""><span class="date">Nov 2026 – <span class="now">Present</span></span><span class="company"><a href="https://www.youtube.com/@louisanicola" target="_blank" rel="noopener">The Neuro Experience</a><span class="role">Post-production lead</span></span></li>
+        <li>
+          <img src="assets/logos/decoded.png" width="32" height="32" alt=""><span class="date">Jun 2026 – <span class="now">Present</span></span><span class="company"><a href="https://www.youtube.com/channel/UCUypvpIwu5S9eLTjUJlnKSA" target="_blank" rel="noopener">Decoded Genius Podcast</a><span class="role">VFX and graphics</span></span></li>
+        <li>
+          <img src="assets/logos/vincere.png" width="32" height="32" alt=""><span class="date">May 2026 – <span class="now">Present</span></span><span class="company"><a href="https://www.vincereportfolios.com/" target="_blank" rel="noopener">Vincere Portfolios</a><span class="role">Video editor</span></span></li>
+        <li>
+          <img src="assets/logos/buildmyagent.png" width="32" height="32" alt=""><span class="date">Apr 2025 – Apr 2026</span><span class="company"><a href="https://buildmyagent.io/" target="_blank" rel="noopener">BuildMyAgent</a><span class="win">$276K → $1.2M ARR</span><span class="role">CMO</span></span></li>
+        <li>
+          <img src="assets/logos/albert-olgaard.png" width="32" height="32" alt=""><span class="date">Apr 2025 – Apr 2026</span><span class="company"><a href="https://www.youtube.com/@albertolgaard" target="_blank" rel="noopener">Albert Olgaard</a> &amp; <a href="https://www.youtube.com/@ollirasmussen" target="_blank" rel="noopener">Oliver Rasmussen</a><span class="role">Head of content</span></span></li>
+        <li>
+          <img src="assets/logos/contenthq.png" width="32" height="32" alt=""><span class="date">Dec 2022 – Mar 2025</span><span class="company"><a href="https://www.instagram.com/contenthqmiami" target="_blank" rel="noopener">Short Form Team / Content HQ</a><span class="role">Video editor</span></span></li>
       </ul>
-    </details>
-    <section class="contact row" id="contact">
-      <h2>Let’s talk about your next video.</h2>
-      <div class="actions">
-        <a class="link primary" href="https://calendar.app.google/EAikFuzrUSNGPF1B8" target="_blank" rel="noopener">Book a call <span class="arrow" aria-hidden="true">↗</span></a>
-        <a class="link" href="https://wa.me/48453300732" target="_blank" rel="noopener">WhatsApp <span class="arrow" aria-hidden="true">↗</span></a>
+
+
+
+    </section>
+    <section class="contact">
+      <div class="wrap">
+        <h2>Let’s talk.</h2>
+        <p>Bring an idea or a rough cut. We’ll talk through the edit, timing and budget.</p>
+        <div class="actions">
+          <a class="book" href="https://calendar.app.google/EAikFuzrUSNGPF1B8" target="_blank" rel="noopener">Book a call <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+          <a href="https://wa.me/48453300732" target="_blank" rel="noopener">WhatsApp ↗</a>
+        </div>
       </div>
     </section>
-    </div>
   </main>
   <footer>
     <div class="wrap row">
-      <span>© <span id="year">2026</span> Igor Michalik-Lipka</span>
-      <span>Warsaw, Poland &nbsp; <span id="clock"></span></span>
-      <div class="actions">
-        <a href="https://x.com/michaliklipka" target="_blank" rel="noopener" aria-label="Igor on X">X</a>
-        <a href="https://www.instagram.com/igormichaliklipka/" target="_blank" rel="noopener">Instagram</a>
-        <button id="theme" type="button" hidden>Dark mode</button>
-      </div>
+      <span>© <span id="year">2027</span> Igor Michalik-Lipka</span>
+      <a href="https://x.com/michaliklipka" target="_blank" rel="noopener">X</a>
+      <a href="https://www.instagram.com/igormichaliklipka/" target="_blank" rel="noopener">Instagram</a>
+      <button id="theme" type="button" hidden>Dark mode</button>
     </div>
   </footer>
   <dialog aria-labelledby="clip-name">
     <div class="row">
-      <span><strong id="clip-name"></strong><small id="clip-credit"></small></span>
+      <span class="mono" id="counter"></span>
       <button class="close" type="button" aria-label="Close preview" autofocus>×</button>
     </div>
-    <video muted loop playsinline controls aria-label="Silent portfolio excerpt"></video>
-    <div class="row">
-      <button type="button" class="prev">← Previous</button>
-      <span class="count"></span>
-      <button type="button" class="next-clip">Next →</button>
+    <video muted playsinline controls aria-label="Silent portfolio excerpt"></video>
+    <h2 id="clip-name"></h2>
+    <p id="description"></p>
+    <div class="row controls">
+      <button class="prev">← Previous</button>
+      <button class="next-clip">Next →</button>
+      <a class="book" href="https://calendar.app.google/EAikFuzrUSNGPF1B8" target="_blank" rel="noopener">Book a call <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
     </div>
   </dialog>
+  <script src="assets/film.js"></script>
   <script src="assets/portfolio.js"></script>
 </body>
 </html>
