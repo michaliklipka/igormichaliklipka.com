@@ -59,21 +59,15 @@ nav {
   backdrop-filter: blur(20px);
   box-shadow: 0 5px 32px #0003;
 }
-.home-mark { display: flex; align-items: center; height: 42px; font-size: 30px; transition: opacity .12s }
-.home-mark svg { width: 1.1em }
-.floating .home-mark { opacity: 0; visibility: hidden }
 .nav-links {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
   gap: 36px;
   color: var(--copy);
   font-size: 15px;
   font-weight: 530;
   letter-spacing: -.022em;
-  transition: left .28s, transform .28s, gap .28s, font-size .28s;
+  transition: gap .28s, font-size .28s;
 }
-.floating .nav-links { left: 20px; transform: none; gap: 22px; color: #c2c2c7; font-size: 14px }
+.floating .nav-links { gap: 22px; color: #c2c2c7; font-size: 14px }
 .nav-links a { padding-block: 10px }
 .floating .nav-links a:hover { color: white }
 .book { height: 41px; border-radius: 30px; white-space: nowrap }
@@ -316,10 +310,7 @@ footer .row > span:first-child { margin-right: auto }
   header.floating { width: calc(100% - 20px) }
   nav { height: 70px; border-radius: 15px }
   .floating nav { height: 50px; padding: 0 6px 0 14px; transform: translateY(9px) }
-  .home-mark { font-size: 22px }
   .nav-links,.floating .nav-links { font-size: 12px; gap: 13px }
-  .nav-links { left: calc(50% - 40px) }
-  .floating .nav-links { left: 14px }
   nav .book,.floating nav .book { padding-inline: 10px; height: 34px; gap: 5px; font-size: 12px }
   .book { padding-inline: 14px; font-size: 12px }
   .profile h1 { gap: 8px }
@@ -338,7 +329,6 @@ footer .row > span:first-child { margin-right: auto }
 @media (max-width: 365px) {
   .results div:nth-child(n+3) dt { min-height: 5.6em }
   .nav-links,.floating .nav-links { gap: 10px }
-  .floating .nav-links { left: 10px }
   nav .book svg { display: none }
   .filters button { font-size: 13px }
 }
