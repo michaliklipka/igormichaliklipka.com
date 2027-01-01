@@ -24,20 +24,6 @@ if (clock) {
   setInterval(tick, 1000);
 }
 
-const compare = document.querySelector('.compare');
-if (compare) {
-  const slider = compare.querySelector('input');
-  function reveal() {
-    compare.style.setProperty('--split', slider.value + '%');
-    slider.setAttribute('aria-valuetext', slider.value + '% original shot');
-    compare.querySelector('.before').hidden = slider.value < 20;
-    compare.querySelector('.after').hidden = slider.value > 80;
-  }
-  compare.parentElement.querySelectorAll('[hidden]').forEach(el => el.hidden = false);
-  slider.addEventListener('input', reveal);
-  reveal();
-}
-
 const filters = document.querySelector('.filters');
 if (filters) {
   const cards = [...document.querySelectorAll('.card')];

@@ -18,7 +18,7 @@
   --rule: #ddd;
 }
 * { box-sizing: border-box }
-body,h1,h2,p,ul,figure { margin: 0 }
+body,h1,h2,p,ul { margin: 0 }
 body,dialog { background: var(--paper); color: var(--ink); font: 16px/1.5 Inter,Arial,sans-serif; letter-spacing: -.025em; -webkit-font-smoothing: antialiased }
 img,video { display: block; max-width: 100%; object-fit: cover }
 svg { width: 1em; height: 1em; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0 }
@@ -29,7 +29,6 @@ a:hover,button:hover { color: var(--ink) }
 [hidden] { display: none !important }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px }
 .wrap { width: min(var(--max),100% - var(--gap) * 2); margin: auto }
-figcaption a { display: flex; align-items: center }
 .row { justify-content: space-between }
 .profile h1,h2 { font-size: 21px; line-height: 1.3; font-weight: 560; letter-spacing: -.045em }
 header { position: fixed; top: 21px; left: 50%; transform: translateX(-50%); z-index: 4; width: max-content; color: white }
@@ -78,24 +77,8 @@ strong { font-weight: 510; color: var(--ink); white-space: nowrap }
 .grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 25px 18px }
 .play { display: grid; place-items: center; border-radius: 50% }
 .more { display: block; margin: 26px auto 0; padding: 9px 16px; border-radius: 30px; border: 1px solid var(--rule) }
-figure { margin-top: 24px }
 .mono,.date { font-size: 13px; font-weight: 440; letter-spacing: -.015em; color: var(--copy) }
-.compare { position: relative; aspect-ratio: 2.03; overflow: hidden; border-radius: 13px; background: #1a1b1e; box-shadow: 0 1px 3px #0002,0 12px 30px -14px #0004 }
-.compare img { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: auto; max-width: none }
-/* The original is the top 408 pixels of the same 540px frame. */
-.compare .raw { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--split)) 0 0) }
-.compare .raw img { height: 100% }
-.compare .final { height: calc(100% * 540 / 408) }
-.before,.after,.source { position: absolute; display: flex; align-items: center; gap: 5px; background: #121214ab; color: white; border: 1px solid #fff4; backdrop-filter: blur(10px); border-radius: 5px; font-size: 10px; padding: 4px 8px }
-.before,.after { bottom: 14px }
-.before { left: 15px }
-.after { right: 15px }
-.divider { position: absolute; height: 100%; width: 2px; left: var(--split); transform: translateX(-50%); background: white; box-shadow: 0 0 4px #0002 }
-.divider svg { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); height: 38px; width: 38px; border-radius: 50%; background: white; color: #141414; box-shadow: 0 2px 6px #0003 }
-.compare input { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; touch-action: pan-y }
-.compare:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 5px }
-figcaption { margin-top: 14px }
-figcaption a { margin-left: auto; color: var(--gray); gap: 7px; font-size: 13px; font-weight: 470 }
+.source { position: absolute; display: flex; align-items: center; gap: 5px; background: #121214ab; color: white; border: 1px solid #fff4; backdrop-filter: blur(10px); border-radius: 5px; font-size: 10px; padding: 4px 8px }
 .poster { position: relative; display: block; background: var(--rule); border-radius: 10px; overflow: hidden }
 .poster img,.media img { width: 100%; height: auto; aspect-ratio: 16 / 9; transition: transform .45s }
 .card:hover img { transform: scale(1.04) }
@@ -121,8 +104,6 @@ dialog p { color: var(--copy); font-size: 15px }
 .media img { border-radius: 10px; margin-bottom: 12px }
 .next { border-top: 1px solid var(--rule); padding-top: 24px; gap: 16px; flex-wrap: wrap }
 .idx { color: var(--gray); margin-right: 6px }
-figcaption { font-size: 13px; color: var(--gray) }
-.before,.after { color: white }
 .rows { list-style: none; padding: 0; margin-top: 24px }
 .rows li { display: grid; grid-template-columns: 117px 20px 1fr; gap: 9px; align-items: center; padding: 8px 0; font-size: 15px }
 .rows img { width: 20px; height: 20px; border-radius: 5px }
@@ -158,11 +139,6 @@ footer .row > span { margin-right: auto }
   .date { grid-column: 2; grid-row: 2; font-size: 12px }
   .shortcuts { font-size: 14px; gap: 3px 16px }
   .shortcuts a,.shortcuts button { gap: 5px }
-  .divider svg { width: 32px; height: 32px }
-  .before,.after { bottom: 9px; font-size: 9px; padding: 2px 6px }
-  .before { left: 9px }
-  .after { right: 9px }
-  figcaption,figcaption a { font-size: 12px }
   footer .row > span { width: 100% }
   dialog { padding: 0 14px 18px }
   .controls { gap: 12px; font-size: 13px }
