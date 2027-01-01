@@ -58,3 +58,24 @@ if (filters) {
   }));
   filters.hidden = false;
 }
+
+const vslLink = document.querySelector('[aria-controls="vsl-player"]');
+const player = document.getElementById('vsl-player');
+if (vslLink && player?.showModal) {
+  const video = player.querySelector('video');
+  vslLink.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    player.showModal();
+    video.src = vslLink.href;
+    video.play().catch(() => { /* Native controls allow manual playback. */ });
+  });
+  player.addEventListener('click', event => {
+    if (event.target === player) player.close();
+  });
+  player.addEventListener('close', () => {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  });
+}

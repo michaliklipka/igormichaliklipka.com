@@ -259,23 +259,29 @@ p { color: var(--copy); max-width: 560px; line-height: 1.65; text-wrap: pretty; 
 .filters button { font-size: 14px; color: var(--gray) }
 .filters button[aria-pressed=true],.filters button:hover,.profile a:hover { color: var(--ink) }
 .filters button[aria-pressed=true] { text-decoration: underline; text-underline-offset: 6px }
-.grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 32px 22px }
-.mono,.date { font-size: 13px; font-weight: 440; letter-spacing: -.015em; color: var(--copy) }
+.grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px 22px }
+.date { font-size: 13px; font-weight: 440; letter-spacing: -.015em; color: var(--copy) }
 .source { position: absolute; display: flex; align-items: center; gap: 5px; background: #121214ab; color: white; border: 1px solid #fff4; backdrop-filter: blur(10px); border-radius: 5px; font-size: 10px; padding: 4px 8px }
 .poster { position: relative; display: block; background: var(--rule); border-radius: 10px; overflow: hidden }
-.poster img,.media img { width: 100%; height: auto; aspect-ratio: 16 / 9; transition: transform .45s }
+.poster img { width: 100%; height: auto; aspect-ratio: 16 / 9; transition: transform .45s }
 .card:hover img { transform: scale(1.04) }
 .source { bottom: 13px; left: 13px }
 .source { font-size: 12px }
 .title,.credit { display: block }
 .title { margin-top: 13px; font-size: 18px; font-weight: 570; letter-spacing: -.04em }
 .credit { margin-top: 2px; color: var(--gray); font-size: 14px }
-.project { padding-block: 130px 54px }
-.project h1 { margin: 30px 0 18px; font-size: clamp(40px,5vw,68px) }
-.story { display: grid; grid-template-columns: 1fr; gap: 32px; margin: 40px 0; align-items: center }
-.media img { border-radius: 10px; margin-bottom: 12px }
-.next { border-top: 1px solid var(--rule); padding-top: 24px; gap: 16px; flex-wrap: wrap }
-.idx { color: var(--gray); margin-right: 6px }
+#vsl-player {
+  background: transparent;
+  color: white;
+  padding: 0;
+  border: 0;
+  width: min(1120px, 94vw, (100dvh - 84px) * 16 / 9);
+  max-width: none;
+}
+#vsl-player::backdrop { background: rgb(0 0 0 / 88%) }
+#vsl-player video { display: block; width: 100%; aspect-ratio: 16 / 9; background: black; border-radius: 10px }
+#vsl-player button { display: grid; place-items: center; width: 44px; height: 44px; margin-left: auto; font-size: 22px; color: white; outline-offset: -4px }
+body:has(#vsl-player[open]) { overflow: hidden }
 .rows { list-style: none; padding: 0 }
 .rows li { display: grid; grid-template-columns: 35px 1fr auto; gap: 14px; padding: 16px 0; align-items: center; border-bottom: 1px solid var(--rule) }
 .rows img { grid-row: 1 }
@@ -289,10 +295,6 @@ p { color: var(--copy); max-width: 560px; line-height: 1.65; text-wrap: pretty; 
 .actions { justify-content: center; flex-wrap: wrap; gap: 14px }
 footer .row { border-top: 1px solid var(--rule); padding: 24px 0; gap: 18px; color: var(--copy); font-size: 13px; flex-wrap: wrap }
 footer .row > span:first-child { margin-right: auto }
-.project h1 { letter-spacing: -.06em; line-height: 1.1 }
-.story h2 { color: var(--ink); font-size: 18px }
-.story p { margin-bottom: 32px }
-
 @media (min-width: 901px) and (max-width: 1180px) {
   .profile h1 a { width: 100% }
   .profile h1 a::before { display: none }
@@ -301,7 +303,6 @@ footer .row > span:first-child { margin-right: auto }
 @media (max-width: 900px) {
   .profile { grid-template-columns: 1fr; min-height: auto; gap: 40px; padding-block: 118px 60px }
   .results div { aspect-ratio: auto; min-height: 144px }
-  .grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
 }
 @media (max-width: 730px) {
   .client-grid { grid-template-columns: repeat(6,minmax(0,1fr)) }
