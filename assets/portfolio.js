@@ -26,18 +26,6 @@ if (contact) {
   });
 }
 
-const root = document.documentElement;
-const toggle = document.getElementById('theme');
-function updateLabel() {
-  toggle.textContent = root.dataset.theme === 'dark' ? 'Light mode' : 'Dark mode';
-}
-toggle.hidden = false;
-updateLabel();
-toggle.addEventListener('click', () => {
-  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  updateLabel();
-  try { localStorage.setItem('igor-portfolio-theme', root.dataset.theme); } catch {}
-});
 document.getElementById('year').textContent = new Date().getFullYear();
 
 const clock = document.getElementById('clock');

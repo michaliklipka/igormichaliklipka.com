@@ -1,6 +1,6 @@
 @font-face { font-family: Inter; src: url(fonts/inter-latin.woff2); font-weight: 100 900; font-display: swap }
 :root {
-  color-scheme: dark;
+  color-scheme: only dark;
   --paper: #0c0c0c;
   --ink: #f5f5f4;
   --copy: #aaa;
@@ -8,14 +8,6 @@
   --rule: #272727;
   --max: 690px;
   --gap: 24px;
-}
-:root[data-theme=light] {
-  color-scheme: light;
-  --paper: #fafafa;
-  --ink: #181818;
-  --copy: #525252;
-  --gray: #666;
-  --rule: #ddd;
 }
 * { box-sizing: border-box }
 body,h1,h2,p,ul { margin: 0 }
@@ -104,10 +96,8 @@ nav .book {
   --max: 1344px;
   --gap: clamp(24px, 4vw, 64px);
 }
-.profile-stage { position: relative; isolation: isolate }
-:root[data-theme=dark] .profile-stage { background: #020202 }
-:root[data-theme=light] .film { display: none }
-:root[data-theme=dark] .profile-stage::before {
+.profile-stage { position: relative; isolation: isolate; background: #020202 }
+.profile-stage::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -127,7 +117,7 @@ nav .book {
 .film img.portrait { object-position: left 18% }
 .film img.film-logo { object-fit: contain; background: black; filter: brightness(1.35) }
 @media (max-width: 900px) {
-  :root[data-theme=dark] .profile-stage::before {
+  .profile-stage::before {
     background: linear-gradient(#0007, #000a 20%, #0008 46%, #0009 85%, var(--paper));
   }
 }
@@ -384,8 +374,8 @@ body:has(#vsl-player[open]) { overflow: hidden }
   border-radius: 18px;
   overflow: clip;
   border: 1px solid color-mix(in srgb, var(--ink) 13%, transparent);
-  background: #fff;
-  box-shadow: 0 22px 65px #0002, 0 0 0 6px #8881;
+  background: #121212;
+  box-shadow: 0 24px 80px #0009, 0 0 0 5px #ffffff08;
 }
 .booking-window {
   --intro: 228px;
@@ -404,11 +394,11 @@ body:has(#vsl-player[open]) { overflow: hidden }
   height: calc(var(--intro) * 2 + var(--form));
   transform: translateY(calc(-1 * var(--intro)));
   border: 0;
-  color-scheme: light;
+  /* Invert Google's light surface once, regardless of the device theme. */
+  color-scheme: only light;
   background: white;
+  filter: invert(1) grayscale(1) contrast(.86);
 }
-:root[data-theme=dark] .scheduler { background: #121212; box-shadow: 0 24px 80px #0009, 0 0 0 5px #ffffff08 }
-:root[data-theme=dark] .scheduler iframe { filter: invert(1) grayscale(1) contrast(.86) }
 @container (width < 600px) {
   .booking-window { --intro: 370px; --picker: 1000px; --form: 1000px }
 }
