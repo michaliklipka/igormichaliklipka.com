@@ -34,16 +34,37 @@
   </header>
   <main>
     <section class="wrap profile" id="work">
-      <h1>Hi, I’m Igor Michalik-Lipka <a href="https://x.com/michaliklipka" target="_blank" rel="noopener"><img src="assets/igor.jpg" width="27" height="27" alt="">@michaliklipka ↗</a></h1>
-      <p>I lead post-production for The Neuro Experience and make visual effects for Decoded Genius. Videos I’ve worked on have reached <strong>300M+ views.</strong></p>
+      <h1>Hi, I'm Igor Michalik-Lipka <a href="https://x.com/michaliklipka" target="_blank" rel="noopener"><img src="assets/igor.jpg" width="28" height="28" alt="">@michaliklipka</a></h1>
+      <p>Post-production lead at The Neuro Experience, VFX at Decoded Genius.</p>
       <div class="location">
-        <span>Warsaw, Poland · <time id="clock"></time> · <a href="https://wa.me/48453300732" target="_blank" rel="noopener">WhatsApp ↗</a></span>
-        <button type="button" class="reel" hidden><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 4a1 1 0 0 1 1.5-.85l14 8a1 1 0 0 1 0 1.7l-14 8A1 1 0 0 1 6 20z"/></svg></span>Watch reel</button>
+        <span>Warsaw · <span id="age">21</span> ·</span>
+        <a class="ico" href="https://x.com/michaliklipka" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a>
+        <a class="ico" href="https://www.instagram.com/igormichaliklipka/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
       </div>
+    </section>
+    <section class="wrap section clients" aria-labelledby="clients-title">
+      <h2 id="clients-title">Selected clients</h2>
+      <ul class="client-grid">
+        <li><a href="https://www.synthesia.io/" target="_blank" rel="noopener"><img src="assets/logos/synthesia.png" alt="" width="44" height="44">Synthesia</a></li>
+        <li><a href="https://www.revive.co/" target="_blank" rel="noopener"><img src="assets/logos/revive.svg" alt="" width="44" height="44">Revive</a></li>
+        <li><a href="https://www.youtube.com/@decodedgenius" target="_blank" rel="noopener"><img src="assets/logos/decoded.png" alt="" width="44" height="44">Decoded Genius</a></li>
+        <li><a href="https://www.youtube.com/@LouisaNicola" target="_blank" rel="noopener"><img src="assets/logos/tne.png" alt="" width="44" height="44">Louisa Nicola</a></li>
+        <li><a href="https://www.vincereportfolios.com/" target="_blank" rel="noopener"><img src="assets/logos/vincere.png" alt="" width="44" height="44">Vincere Portfolios</a></li>
+        <li><a href="https://prosperitypartners.io/" target="_blank" rel="noopener"><img src="assets/logos/prosperity-partners.png" alt="" width="44" height="44">Prosperity Partners</a></li>
+        <li><a href="https://www.youtube.com/@nic-munoz" target="_blank" rel="noopener"><img src="assets/logos/nic.jpg" alt="" width="44" height="44">Nic Munoz</a></li>
+        <li><a href="https://www.youtube.com/@albertolgaard" target="_blank" rel="noopener"><img src="assets/logos/albert.jpg" alt="" width="44" height="44">Albert Olgaard</a></li>
+        <li><a href="https://www.youtube.com/@ollirasmussen" target="_blank" rel="noopener"><img src="assets/logos/oliver-rasmussen.png" alt="" width="44" height="44">Oliver Rasmussen</a></li>
+        <li><a href="https://buildmyagent.io/" target="_blank" rel="noopener"><img src="assets/logos/buildmyagent.png" alt="" width="44" height="44">BuildMyAgent</a></li>
+      </ul>
+      <dl class="results">
+        <div><dt>Views across my work</dt><dd>300M+</dd></div>
+        <div><dt>Views on 5 featured episodes</dt><dd>9.1M+</dd></div>
+        <div><dt>BuildMyAgent ARR during my time as CMO</dt><dd>$276K → $1.2M</dd></div>
+      </dl>
     </section>
     <section class="wrap section" id="projects">
       <div class="heading row">
-        <h2>Selected work</h2>
+        <div class="work-title"><h2>Selected work</h2><button type="button" class="reel" hidden><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 4a1 1 0 0 1 1.5-.85l14 8a1 1 0 0 1 0 1.7l-14 8A1 1 0 0 1 6 20z"/></svg></span>Watch reel</button></div>
         <div class="filters" role="group" aria-label="Filter projects" hidden>
           <button aria-pressed="true">All</button>
           <button aria-pressed="false">Podcasts</button>
@@ -156,6 +177,7 @@
   <footer>
     <div class="wrap row">
       <span>© <span id="year">2027</span> Igor Michalik-Lipka</span>
+      <span class="time">Warsaw · <time id="clock"></time></span>
       <a href="https://x.com/michaliklipka" target="_blank" rel="noopener">X</a>
       <a href="https://www.instagram.com/igormichaliklipka/" target="_blank" rel="noopener">Instagram</a>
       <button id="theme" type="button" hidden>Dark mode</button>

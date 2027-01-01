@@ -12,6 +12,13 @@ toggle.addEventListener('click', () => {
 });
 document.getElementById('year').textContent = new Date().getFullYear();
 
+const age = document.getElementById('age');
+if (age) {
+  const today = new Date();
+  const birthdayPassed = today.getMonth() > 8 || (today.getMonth() === 8 && today.getDate() >= 23);
+  age.textContent = today.getFullYear() - 2005 - (birthdayPassed ? 0 : 1);
+}
+
 const clock = document.getElementById('clock');
 if (clock) {
   const formatter = new Intl.DateTimeFormat('en-GB', {
