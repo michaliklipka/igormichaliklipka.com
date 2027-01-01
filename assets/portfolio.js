@@ -52,7 +52,7 @@ if (filters) {
   buttons.forEach(button => button.addEventListener('click', () => {
     const category = button.textContent;
     cards.forEach(card => {
-      card.hidden = category !== 'All' && category !== card.dataset.category;
+      card.hidden = category !== 'All' && !card.dataset.categories.split(' ').includes(category);
     });
     buttons.forEach(item => item.setAttribute('aria-pressed', item === button));
   }));
