@@ -73,8 +73,8 @@ nav {
 .book { height: 41px; border-radius: 30px; white-space: nowrap }
 .book { display: inline-flex; align-items: center; padding-inline: 19px; gap: 8px; background: #f7f7f5; color: #111; font-weight: 600; font-size: 13px; box-shadow: 0 0 26px #fff3, 0 4px 16px #0005 }
 .book:hover { background: white; color: black; transform: translateY(-2px); box-shadow: 0 0 25px #fff5 }
-nav .book {
-  margin-left: auto;
+nav .book { margin-left: auto }
+:is(nav, .intro-copy) .book {
   height: 42px;
   padding-inline: 17px;
   font-size: 14.5px;
@@ -87,8 +87,8 @@ nav .book {
   box-shadow: none;
 }
 .floating nav .book { height: 36px; padding-inline: 13px; font-size: 13px }
-nav .book svg { width: 16px; height: 16px; stroke-width: 2.2 }
-nav .book:hover { background: #383838; color: white; transform: none; box-shadow: none }
+:is(nav, .intro-copy) .book svg { width: 16px; height: 16px; stroke-width: 2.2 }
+:is(nav, .intro-copy) .book:hover { background: #383838; color: white; transform: none; box-shadow: none }
 .floating nav a:focus-visible { outline-color: white }
 #top {
   --max: 1344px;
@@ -136,24 +136,7 @@ p { color: var(--copy); max-width: 560px; line-height: 1.65; text-wrap: pretty; 
   letter-spacing: -.025em;
   color: color-mix(in srgb, var(--copy) 78%, var(--ink));
 }
-.intro-book {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 30px;
-  padding: 0 16px;
-  min-height: 44px;
-  border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
-  border-radius: 3px;
-  font-size: 12px;
-  font-weight: 540;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  transition: border-color .2s, background-color .2s;
-}
-.intro-book svg { color: #e44a37; stroke-width: 2.5; transition: transform .2s }
-.intro-book:is(:hover,:focus-visible) { border-color: var(--gray); background: #8881 }
-.intro-book:is(:hover,:focus-visible) svg { transform: translate(2px,-2px) }
+.intro-copy .book { margin-top: 30px }
 .vidagent {
   display: inline-flex;
   align-items: center;
@@ -321,7 +304,7 @@ footer .row > span:first-child { margin-right: auto }
 }
 @media (max-width: 600px) {
   .profile p { font-size: 17px }
-  .intro-book { margin-top: 22px }
+  .intro-copy .book { margin-top: 22px }
   .profile h1 a { font-size: .9em }
   .client-grid { grid-template-columns: repeat(2,1fr) }
   .client-grid li,.client-grid li:nth-child(-n+4) { grid-column: auto }
@@ -332,7 +315,7 @@ footer .row > span:first-child { margin-right: auto }
   nav { height: 70px; border-radius: 15px }
   .floating nav { height: 50px; padding: 0 6px 0 14px; transform: translateY(9px) }
   .nav-links,.floating .nav-links { font-size: 12px; gap: 13px }
-  nav .book,.floating nav .book { padding-inline: 10px; height: 34px; gap: 5px; font-size: 12px }
+  :is(nav, .intro-copy) .book,.floating nav .book { padding-inline: 10px; height: 34px; gap: 5px; font-size: 12px }
   .book { padding-inline: 14px; font-size: 12px }
   .profile h1 { gap: 8px }
   .profile h1 a { width: 100% }
@@ -350,7 +333,7 @@ footer .row > span:first-child { margin-right: auto }
 @media (max-width: 365px) {
   .results div:nth-child(n+3) dt { min-height: 5.6em }
   .nav-links,.floating .nav-links { gap: 10px }
-  nav .book svg { display: none }
+  :is(nav, .intro-copy) .book svg { display: none }
   .filters button { font-size: 13px }
 }
 @media (prefers-reduced-motion:no-preference) { html { scroll-behavior: smooth } }
