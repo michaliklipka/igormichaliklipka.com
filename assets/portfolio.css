@@ -105,6 +105,38 @@ nav .book {
   --max: 1344px;
   --gap: clamp(24px, 4vw, 64px);
 }
+.profile-stage { position: relative; isolation: isolate }
+:root[data-theme=dark] .profile-stage { background: #020202 }
+:root[data-theme=light] .film { display: none }
+:root[data-theme=dark] .profile-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 42% 32% at 24% 54%, #000c, transparent),
+    radial-gradient(ellipse 44% 42% at 76% 54%, #000b, transparent),
+    linear-gradient(#000a, #0005 24%, #0006 69%, var(--paper));
+}
+.film { position: absolute; inset: 0; z-index: -2; pointer-events: none; display: flex; justify-content: space-around; overflow: hidden; mask: radial-gradient(circle,#000 48%,transparent 57%) 0 0 / 3px 3px; filter: grayscale(1) contrast(1.1) brightness(.66) }
+.film > div { position: relative; width: 14%; container-type: inline-size; opacity: .64; transition: translate .8s cubic-bezier(.2,.72,.24,1), opacity .6s; translate: 0 var(--offset,0px) }
+.film > div::before { left: 0 }
+.film > div::before,.film > div::after { position: absolute; content: ''; width: 5.5%; top: -80px; bottom: -80px; background: repeating-linear-gradient(#909090 0 4cqw,transparent 4cqw 9cqw) }
+.film > div::after { right: 0 }
+.film img { position: relative; left: 9%; width: 82%; height: max(74cqw,19%); margin-bottom: 5cqw; top: calc(var(--shift) - 70px) }
+@media (max-width: 900px) {
+  :root[data-theme=dark] .profile-stage::before {
+    background: linear-gradient(#0007, #000a 20%, #0008 46%, #0009 85%, var(--paper));
+  }
+}
+@media (max-width: 850px) {
+  .film > div { width: 19% }
+  .film > div:nth-child(n+5) { display: none }
+}
+@media (max-width: 600px) {
+  .film > div { width: 26% }
+  .film > div:nth-child(n+4) { display: none }
+}
 .profile {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -195,7 +227,9 @@ p { color: var(--copy); max-width: 560px; line-height: 1.65; text-wrap: pretty; 
   grid-template-rows: 1fr 1fr;
   margin: 0;
   gap: 1px;
-  background: var(--rule);
+  background:
+    linear-gradient(var(--rule), var(--rule)) center / 1px 100% no-repeat,
+    linear-gradient(var(--rule), var(--rule)) center / 100% 1px no-repeat;
 }
 .results div {
   display: flex;
@@ -207,7 +241,6 @@ p { color: var(--copy); max-width: 560px; line-height: 1.65; text-wrap: pretty; 
   width: 100%;
   padding: 18px 12px;
   text-align: center;
-  background: var(--paper);
 }
 .results dt { min-height: 2.8em; font-size: 15px; color: var(--copy); line-height: 1.4; max-width: 25ch; text-wrap: balance }
 .results dd { margin: 0; font-size: clamp(38px, 3.6vw, 54px); letter-spacing: -.055em; font-weight: 520; line-height: 1.08 }

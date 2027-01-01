@@ -32,19 +32,22 @@
     </nav>
   </header>
   <main>
-    <section class="wrap profile" id="work">
-      <div class="intro-copy">
-        <h1>Hi, I'm Igor Michalik-Lipka <a href="https://x.com/michaliklipka" target="_blank" rel="noopener"><img src="assets/igor.jpg" width="28" height="28" alt="">@michaliklipka<svg class="handle-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h1>
-        <p>Creative director. Currently building <a class="vidagent" href="https://vidagent.io/" target="_blank" rel="noopener"><img src="assets/logos/vidagent.png" width="18" height="18" alt="">VidAgent</a>, the best app to edit videos with AI.</p>
-        <a class="book" href="https://calendar.app.google/EAikFuzrUSNGPF1B8" target="_blank" rel="noopener">Book a call <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-      </div>
-      <dl class="results" aria-label="Results and experience">
-        <div><dt>Views across my work</dt><dd>300M+</dd></div>
-        <div><dt>Viral videos</dt><dd>100+</dd></div>
-        <div><dt>Years in video editing</dt><dd id="editing-years">7+</dd></div>
-        <div><dt>BuildMyAgent ARR, up from $276K during my time as CMO</dt><dd>$1.2M</dd></div>
-      </dl>
-    </section>
+    <div class="profile-stage">
+      <div class="film" aria-hidden="true"></div>
+      <section class="wrap profile" id="work">
+        <div class="intro-copy">
+          <h1>Hi, I'm Igor Michalik-Lipka <a href="https://x.com/michaliklipka" target="_blank" rel="noopener"><img src="assets/igor.jpg" width="28" height="28" alt="">@michaliklipka<svg class="handle-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h1>
+          <p>Creative director. Currently building <a class="vidagent" href="https://vidagent.io/" target="_blank" rel="noopener"><img src="assets/logos/vidagent.png" width="18" height="18" alt="">VidAgent</a>, the best app to edit videos with AI.</p>
+          <a class="book" href="https://calendar.app.google/EAikFuzrUSNGPF1B8" target="_blank" rel="noopener">Book a call <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+        </div>
+        <dl class="results" aria-label="Results and experience">
+          <div><dt>Views across my work</dt><dd>300M+</dd></div>
+          <div><dt>Viral videos</dt><dd>100+</dd></div>
+          <div><dt>Years in video editing</dt><dd id="editing-years">7+</dd></div>
+          <div><dt>BuildMyAgent ARR, up from $276K during my time as CMO</dt><dd>$1.2M</dd></div>
+        </dl>
+      </section>
+    </div>
     <section class="wrap section clients" aria-labelledby="clients-title">
       <div class="section-label"><span>02</span>Selected clients</div>
       <h2 id="clients-title">Brands and creators I’ve worked with.</h2>
@@ -144,6 +147,7 @@
       <button id="theme" type="button" hidden>Dark mode</button>
     </div>
   </footer>
+  <script src="assets/film.js"></script>
   <script src="assets/portfolio.js"></script>
 </body>
 </html>
