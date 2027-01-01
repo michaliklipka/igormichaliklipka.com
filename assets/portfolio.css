@@ -80,7 +80,8 @@ nav { gap: 11px; font-size: 13px; font-weight: 490; letter-spacing: -.02em }
 .profile h1 img,.rows img { border-radius: 50% }
 p { color: var(--copy); max-width: 560px; line-height: 1.65; text-wrap: pretty; margin-top: 14px }
 .profile p,.location { max-width: none; color: var(--copy); font-size: 17px; line-height: 1.6; letter-spacing: -.015em }
-.profile p { margin-top: 15px; max-width: 470px; text-wrap: balance }
+.profile p { margin-top: 15px; text-wrap: balance }
+.profile p + p { margin-top: 4px }
 .vidagent {
   display: inline-flex;
   align-items: center;
