@@ -428,7 +428,6 @@ footer .row > span:first-child { margin-right: auto }
   .results div { padding: 16px 6px; min-height: 125px }
   .results dt { font-size: 13px }
   .results dd { font-size: 32px }
-  .results div:nth-child(n+3) dt { min-height: 4.2em }
 }
 @media (max-width: 600px) {
   .profile p { font-size: 17px }
@@ -463,7 +462,6 @@ footer .row > span:first-child { margin-right: auto }
   footer .row > span:first-child { width: 100% }
 }
 @media (max-width: 365px) {
-  .results div:nth-child(n+3) dt { min-height: 5.6em }
   .nav-links,.floating .nav-links { gap: 10px }
   nav .book svg { display: none }
   .filters button { font-size: 13px }
