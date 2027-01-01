@@ -1,3 +1,18 @@
+const header = document.querySelector('header');
+const contact = document.querySelector('.contact');
+function syncHeader() {
+  header.classList.toggle('floating', window.scrollY > 0);
+}
+syncHeader();
+window.addEventListener('scroll', syncHeader, { passive: true });
+window.addEventListener('pageshow', syncHeader);
+if (contact) {
+  const observer = new IntersectionObserver(([entry]) => {
+    header.classList.toggle('at-contact', entry.isIntersecting);
+  });
+  observer.observe(contact.querySelector('.book'));
+}
+
 const root = document.documentElement;
 const toggle = document.getElementById('theme');
 function updateLabel() {

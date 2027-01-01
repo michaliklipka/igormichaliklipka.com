@@ -37,6 +37,9 @@ PAGE = """<!doctype html>
 <body>
   <header>
     <nav aria-label="Main">
+      <a class="home-mark" href="../../index.html#top" aria-label="Igor Michalik-Lipka, home">
+        <svg viewBox="5 6 22 20" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 6h6l-7 20H5zm9 0h6l-7 20h-6z"/></svg>
+      </a>
       <div class="nav-links">
         <a href="../../index.html#projects">Work</a>
         <a href="../../index.html#experience">Experience</a>
